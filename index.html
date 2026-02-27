@@ -1,0 +1,3746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Houston &amp; Hawkes — Guest Palate Form</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,600;0,700;0,900;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --magenta: #e6007e;
+  --magenta-light: #ff1a93;
+  --magenta-pale: rgba(230,0,126,0.08);
+  --magenta-border: rgba(230,0,126,0.2);
+  --black: #0d0d0d;
+  --near-black: #111111;
+  --dark: #1a1a1a;
+  --mid: #444;
+  --muted: #888;
+  --light: #ccc;
+  --off-white: #f5f5f5;
+  --white: #ffffff;
+  --pink-soft: #e7abcb;
+  --amber: #dd8300;
+  --teal: #347e85;
+  --radius: 4px;
+  --radius-lg: 8px;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Figtree', sans-serif; background: var(--white); color: var(--black); min-height: 100vh; overflow-x: hidden; }
+
+/* ─── SCREENS ─── */
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: block; }
+
+/* ══════════════════════════════════════════════════════════════
+   GUEST QUESTIONNAIRE
+══════════════════════════════════════════════════════════════ */
+
+/* Header */
+.guest-header {
+  background: var(--black);
+  padding: 0 40px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.hh-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hh-emblem {
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid rgba(255,255,255,0.25);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--magenta);
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.hh-wordmark {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.guest-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.g-steps { display: flex; gap: 5px; }
+.g-step {
+  width: 28px; height: 3px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 2px;
+  transition: background 0.3s;
+}
+.g-step.done { background: rgba(230,0,126,0.6); }
+.g-step.active { background: var(--magenta); }
+.progress-txt { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: rgba(255,255,255,0.4); text-transform: uppercase; }
+
+/* Hero */
+.guest-hero {
+  background: var(--black);
+  padding: 72px 40px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.guest-hero::before {
+  content: '';
+  position: absolute;
+  top: -120px; right: -120px;
+  width: 480px; height: 480px;
+  background: radial-gradient(circle, rgba(230,0,126,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-label {
+  display: inline-block;
+  background: var(--magenta);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 2px;
+  margin-bottom: 24px;
+}
+
+.guest-hero h1 {
+  font-size: clamp(42px, 7vw, 76px);
+  font-weight: 900;
+  line-height: 0.95;
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin-bottom: 28px;
+  max-width: 700px;
+}
+
+.guest-hero h1 span { color: var(--magenta); }
+
+.guest-hero p {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.6);
+  max-width: 520px;
+}
+
+/* Form Body */
+.guest-body {
+  background: var(--white);
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 64px 40px 80px;
+}
+
+@media (max-width: 600px) {
+  .guest-header { padding: 0 20px; }
+  .guest-hero { padding: 48px 20px 56px; }
+  .guest-body { padding: 48px 20px 60px; }
+}
+
+/* Section */
+.q-section {
+  margin-bottom: 56px;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: slideUp 0.5s ease forwards;
+}
+.q-section:nth-child(1) { animation-delay: 0.05s; }
+.q-section:nth-child(2) { animation-delay: 0.12s; }
+.q-section:nth-child(3) { animation-delay: 0.19s; }
+.q-section:nth-child(4) { animation-delay: 0.26s; }
+.q-section:nth-child(5) { animation-delay: 0.33s; }
+.q-section:nth-child(6) { animation-delay: 0.40s; }
+.q-section:nth-child(7) { animation-delay: 0.47s; }
+
+.q-section-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--black);
+}
+
+.q-num {
+  background: var(--magenta);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 900;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  letter-spacing: 0;
+  flex-shrink: 0;
+}
+
+.q-section-title {
+  font-size: 18px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  flex: 1;
+}
+
+.q-section-hint {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Question items */
+.q-item { margin-bottom: 24px; }
+
+.q-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--black);
+  margin-bottom: 10px;
+}
+
+.q-sublabel {
+  display: block;
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted);
+  margin-bottom: 10px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Chips */
+.chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.chip {
+  padding: 8px 16px;
+  border: 1.5px solid #ddd;
+  background: var(--white);
+  color: var(--mid);
+  font-family: 'Figtree', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  border-radius: 100px;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.chip:hover { border-color: var(--magenta); color: var(--magenta); }
+.chip.on { border-color: var(--magenta); background: var(--magenta); color: var(--white); }
+
+/* Radio pills */
+.radio-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.radio-pill {
+  padding: 10px 20px;
+  border: 1.5px solid #ddd;
+  background: var(--white);
+  color: var(--mid);
+  font-family: 'Figtree', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: all 0.15s ease;
+  user-select: none;
+  position: relative;
+}
+
+.radio-pill:hover { border-color: var(--black); color: var(--black); }
+.radio-pill.on { border-color: var(--black); background: var(--black); color: var(--white); }
+
+/* Scales */
+.scale-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.scale-name {
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 160px;
+  color: var(--black);
+}
+
+.scale-pips { display: flex; gap: 5px; flex: 1; }
+
+.pip {
+  flex: 1; height: 6px;
+  background: #e8e8e8;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.pip.on { background: var(--magenta); }
+
+.scale-val {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--magenta);
+  min-width: 52px;
+  text-align: right;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Inputs */
+textarea, input[type="text"], input[type="email"] {
+  width: 100%;
+  font-family: 'Figtree', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  padding: 14px 16px;
+  border: 1.5px solid #ddd;
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--black);
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.2s;
+  line-height: 1.6;
+}
+textarea::placeholder, input::placeholder { color: #bbb; font-style: italic; }
+textarea:focus, input:focus { border-color: var(--black); }
+
+.input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 560px) { .input-row { grid-template-columns: 1fr; } }
+
+/* Divider */
+.hh-divider {
+  display: flex; align-items: center; gap: 16px;
+  margin: 48px 0;
+}
+.hh-divider::before, .hh-divider::after {
+  content: ''; flex: 1; height: 1px; background: #e5e5e5;
+}
+.hh-divider-dot {
+  width: 6px; height: 6px;
+  background: var(--magenta);
+  border-radius: 50%;
+}
+
+/* Submit */
+.submit-zone {
+  text-align: center;
+  padding-top: 16px;
+  opacity: 0;
+  animation: slideUp 0.5s 0.5s ease forwards;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 48px;
+  background: var(--magenta);
+  color: var(--white);
+  font-family: 'Figtree', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: var(--magenta-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(230,0,126,0.3);
+}
+
+.btn-arrow { font-size: 18px; transition: transform 0.2s; }
+.btn-primary:hover .btn-arrow { transform: translateX(4px); }
+
+.submit-note {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--light);
+  font-weight: 300;
+}
+
+/* Success */
+.success-wrap {
+  display: none;
+  text-align: center;
+  padding: 80px 40px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.success-wrap.show { display: block; animation: slideUp 0.6s ease forwards; }
+
+.success-pill {
+  display: inline-block;
+  background: var(--magenta);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 2px;
+  margin-bottom: 24px;
+}
+
+.success-wrap h2 {
+  font-size: clamp(36px, 5vw, 52px);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+}
+
+.success-wrap p {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--mid);
+  line-height: 1.7;
+}
+
+/* AI Chef Recommendation */
+.ai-chef-section {
+  margin-top: 32px;
+  text-align: center;
+}
+.chef-spinner {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 16px;
+  border: 6px solid var(--magenta-pale);
+  border-top-color: var(--magenta);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.ai-chef-message {
+  font-size: 14px;
+  color: var(--mid);
+}
+.ai-chef-recommend {
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+/* Flip card for textarea questions */
+.flip-card {
+  background: transparent;
+  perspective: 1000px;
+  margin-top: 12px;
+}
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 160px;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border: 1.5px solid #ddd;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.flip-card-front {
+  background: var(--off-white);
+  color: var(--muted);
+  font-size: 14px;
+  padding: 20px;
+  text-align: center;
+}
+.flip-card-front .flip-prompt {
+  font-style: italic;
+}
+.flip-card-back {
+  background: var(--white);
+  transform: rotateY(180deg);
+  padding: 12px;
+}
+.flip-card-back textarea {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: 'Figtree', sans-serif;
+  font-size: 14px;
+  color: var(--black);
+}
+
+/* Ranking question styles */
+.rank-list {
+  margin-top: 12px;
+}
+.q-card.drag-over {
+  background: var(--magenta-pale);
+  border-color: var(--magenta);
+}
+.rank-item {
+  background: var(--magenta-pale);
+  border: 1.5px solid var(--magenta-border);
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+  cursor: move;
+  user-select: none;
+  transition: background 0.2s, border 0.2s;
+}
+.rank-item:last-child {
+  margin-bottom: 0;
+}
+.rank-item.drag-over {
+  background: var(--magenta-light);
+  border-color: var(--magenta);
+}
+.rank-instructions {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   LOGIN SCREEN
+══════════════════════════════════════════════════════════════ */
+#screen-login {
+  background: var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0;
+  padding: 40px;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-logo {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.login-emblem {
+  width: 56px; height: 56px;
+  border: 2px solid rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--magenta);
+  letter-spacing: -2px;
+  margin-bottom: 12px;
+}
+
+.login-wordmark {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  display: block;
+}
+
+.login-title {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+
+.login-sub {
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 32px;
+}
+
+.login-field { margin-bottom: 16px; }
+.login-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 8px;
+}
+
+.login-field input {
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(255,255,255,0.06);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius);
+  color: var(--white);
+  font-family: 'Figtree', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.login-field input:focus { border-color: var(--magenta); }
+.login-field input::placeholder { color: rgba(255,255,255,0.2); }
+
+.login-error {
+  font-size: 12px;
+  color: #ff6b6b;
+  margin-bottom: 16px;
+  display: none;
+}
+.login-error.show { display: block; }
+
+.btn-login {
+  width: 100%;
+  padding: 16px;
+  background: var(--magenta);
+  color: var(--white);
+  font-family: 'Figtree', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-login:hover { background: var(--magenta-light); }
+
+.back-to-form {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.back-to-form:hover { color: rgba(255,255,255,0.6); }
+
+/* ══════════════════════════════════════════════════════════════
+   DASHBOARD
+══════════════════════════════════════════════════════════════ */
+#screen-dashboard {
+  background: var(--off-white);
+  min-height: 100vh;
+}
+
+.dash-header {
+  background: var(--black);
+  padding: 0 32px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+
+.dash-nav { display: flex; gap: 4px; }
+
+.dash-nav-btn {
+  padding: 8px 16px;
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.45);
+  font-family: 'Figtree', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: all 0.15s;
+}
+.dash-nav-btn:hover { color: var(--white); background: rgba(255,255,255,0.06); }
+.dash-nav-btn.active { color: var(--white); background: var(--magenta); }
+
+.dash-actions { display: flex; align-items: center; gap: 12px; }
+
+.btn-sm {
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.7);
+  font-family: 'Figtree', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: all 0.15s;
+}
+.btn-sm:hover { border-color: var(--white); color: var(--white); }
+
+.btn-sm-magenta {
+  background: var(--magenta);
+  border-color: var(--magenta);
+  color: var(--white);
+}
+.btn-sm-magenta:hover { background: var(--magenta-light); border-color: var(--magenta-light); color: var(--white); }
+
+/* Tabs content */
+.dash-tab { display: none; padding: 32px; }
+.dash-tab.active { display: block; }
+
+/* Stats row */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  border: 1px solid #e5e5e5;
+}
+
+.stat-val {
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-val.magenta { color: var(--magenta); }
+.stat-val.black { color: var(--black); }
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+/* Table */
+.table-wrap {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid #e5e5e5;
+  overflow: hidden;
+}
+
+.table-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid #e5e5e5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.table-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.search-input {
+  padding: 8px 14px;
+  border: 1.5px solid #ddd;
+  border-radius: 100px;
+  font-family: 'Figtree', sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  outline: none;
+  width: 220px;
+  transition: border-color 0.2s;
+}
+.search-input:focus { border-color: var(--black); }
+
+table { width: 100%; border-collapse: collapse; }
+th {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  padding: 10px 20px;
+  text-align: left;
+  border-bottom: 1px solid #e5e5e5;
+  background: #fafafa;
+}
+
+td {
+  padding: 14px 20px;
+  font-size: 13px;
+  font-weight: 300;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: top;
+}
+
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #fafafa; }
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 100px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 1px;
+}
+
+.tag-magenta { background: var(--magenta-pale); color: var(--magenta); border: 1px solid var(--magenta-border); }
+.tag-black { background: rgba(0,0,0,0.06); color: var(--black); border: 1px solid rgba(0,0,0,0.12); }
+.tag-amber { background: rgba(221,131,0,0.1); color: var(--amber); border: 1px solid rgba(221,131,0,0.25); }
+.tag-teal { background: rgba(52,126,133,0.1); color: var(--teal); border: 1px solid rgba(52,126,133,0.25); }
+
+.btn-view {
+  padding: 5px 12px;
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius);
+  font-family: 'Figtree', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-view:hover { background: var(--magenta); }
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 56px 24px;
+  color: var(--muted);
+}
+.empty-icon { font-size: 36px; margin-bottom: 12px; }
+.empty-title { font-size: 16px; font-weight: 700; color: var(--black); margin-bottom: 6px; }
+.empty-sub { font-size: 13px; font-weight: 300; }
+
+/* ─── QUESTION EDITOR ─── */
+.editor-wrap {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 900px) { .editor-wrap { grid-template-columns: 1fr; } }
+
+.q-list {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid #e5e5e5;
+  overflow: hidden;
+}
+
+.q-list-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #e5e5e5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.q-list-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+
+.q-list-body { padding: 8px; }
+
+.q-card {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  margin-bottom: 4px;
+  cursor: pointer;
+  transition: all 0.15s;
+  border: 1.5px solid transparent;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.q-card:hover { background: var(--off-white); }
+.q-card.active { background: var(--magenta-pale); border-color: var(--magenta-border); }
+
+.q-card-num {
+  width: 22px; height: 22px;
+  background: var(--black);
+  color: var(--white);
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.q-card.active .q-card-num { background: var(--magenta); }
+
+.q-card-content { flex: 1; min-width: 0; }
+.q-card-section { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 3px; }
+.q-card-text { font-size: 13px; font-weight: 600; color: var(--black); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.q-card-type { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--light); margin-top: 3px; }
+
+.q-card-actions { display: flex; gap: 4px; opacity: 0; transition: opacity 0.15s; }
+.q-card:hover .q-card-actions { opacity: 1; }
+
+.btn-icon {
+  width: 26px; height: 26px;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  transition: all 0.15s;
+}
+.btn-icon-edit { background: rgba(0,0,0,0.06); color: var(--black); }
+.btn-icon-edit:hover { background: var(--black); color: var(--white); }
+.btn-icon-del { background: rgba(230,0,126,0.08); color: var(--magenta); }
+.btn-icon-del:hover { background: var(--magenta); color: var(--white); }
+
+/* Editor panel */
+.editor-panel {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid #e5e5e5;
+  overflow: hidden;
+  position: sticky;
+  top: 80px;
+}
+
+.editor-panel-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #e5e5e5;
+  background: var(--black);
+}
+.editor-panel-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--white); }
+.editor-panel-sub { font-size: 11px; font-weight: 300; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+.editor-panel-body { padding: 20px; }
+
+.field-group { margin-bottom: 18px; }
+
+.field-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.field-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #ddd;
+  border-radius: var(--radius);
+  font-family: 'Figtree', sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  outline: none;
+  transition: border-color 0.2s;
+  background: var(--white);
+  color: var(--black);
+}
+.field-input:focus { border-color: var(--black); }
+
+select.field-input { cursor: pointer; }
+
+.field-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.options-list { margin-bottom: 8px; }
+
+.option-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.option-item input {
+  flex: 1;
+  padding: 7px 10px;
+  border: 1.5px solid #ddd;
+  border-radius: var(--radius);
+  font-family: 'Figtree', sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  outline: none;
+}
+.option-item input:focus { border-color: var(--black); }
+
+.btn-add-option {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--magenta);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+}
+
+.editor-actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.btn-save {
+  flex: 1;
+  padding: 12px;
+  background: var(--magenta);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius);
+  font-family: 'Figtree', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-save:hover { background: var(--magenta-light); }
+
+.btn-cancel-edit {
+  padding: 12px 16px;
+  background: var(--off-white);
+  color: var(--mid);
+  border: none;
+  border-radius: var(--radius);
+  font-family: 'Figtree', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-cancel-edit:hover { background: #e5e5e5; }
+
+/* Toggle switch */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+.toggle-row:last-child { border-bottom: none; }
+.toggle-label { font-size: 13px; font-weight: 300; color: var(--black); }
+.toggle-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+.toggle {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  flex-shrink: 0;
+}
+.toggle input { opacity: 0; width: 0; height: 0; }
+.toggle-track {
+  position: absolute;
+  inset: 0;
+  background: #ddd;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.toggle input:checked ~ .toggle-track { background: var(--magenta); }
+.toggle-thumb {
+  position: absolute;
+  width: 16px; height: 16px;
+  background: var(--white);
+  border-radius: 50%;
+  top: 3px; left: 3px;
+  transition: transform 0.2s;
+  pointer-events: none;
+}
+.toggle input:checked ~ .toggle-track .toggle-thumb { transform: translateX(18px); }
+
+/* Submission detail modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 1000;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 20px;
+  overflow-y: auto;
+}
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 680px;
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 24px 28px;
+  border-bottom: 1px solid #e5e5e5;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--black);
+}
+.modal-name { font-size: 20px; font-weight: 900; color: var(--white); }
+.modal-date { font-size: 12px; font-weight: 300; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+.btn-close-modal {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: var(--white);
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+.btn-close-modal:hover { background: rgba(255,255,255,0.2); }
+
+.modal-body { padding: 24px 28px; max-height: 60vh; overflow-y: auto; }
+
+.modal-section { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #f0f0f0; }
+.modal-section:last-child { border-bottom: none; margin-bottom: 0; }
+.modal-section-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 10px; }
+.modal-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.modal-value { font-size: 14px; font-weight: 300; color: var(--black); line-height: 1.6; }
+
+.modal-footer { padding: 16px 28px; border-top: 1px solid #e5e5e5; display: flex; justify-content: flex-end; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--black);
+  color: var(--white);
+  padding: 12px 24px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  z-index: 9999;
+  opacity: 0;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.toast-magenta { background: var(--magenta); }
+
+/* ══════════════════════════════════════════════════════════════
+   DESIGN TAB
+══════════════════════════════════════════════════════════════ */
+
+.design-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 900px) { .design-grid { grid-template-columns: 1fr; } }
+
+.design-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid #e5e5e5;
+  overflow: hidden;
+}
+
+.design-card-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #e5e5e5;
+  background: var(--black);
+}
+.design-card-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--white);
+}
+.design-card-sub {
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.4);
+  margin-top: 2px;
+}
+
+.design-card-body { padding: 20px; }
+
+/* Colour swatches */
+.color-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+.color-row:last-child { border-bottom: none; }
+.color-row-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--black);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.color-row-sub {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 300;
+}
+.color-row-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.color-preview {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #e5e5e5;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.color-preview:hover { transform: scale(1.15); }
+.color-hex {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-family: monospace;
+  width: 68px;
+}
+input[type="color"] {
+  width: 0; height: 0;
+  padding: 0; border: none;
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Preset themes */
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.theme-swatch {
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.15s;
+}
+.theme-swatch.active { border-color: var(--magenta); }
+.theme-swatch:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+
+.theme-swatch-top {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.theme-swatch-bottom {
+  height: 20px;
+}
+.theme-swatch-name {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-align: center;
+  padding: 6px 4px;
+  background: var(--white);
+}
+
+/* Typography */
+.font-option {
+  padding: 12px 14px;
+  border: 1.5px solid #ddd;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-bottom: 8px;
+}
+.font-option:last-child { margin-bottom: 0; }
+.font-option:hover { border-color: var(--black); }
+.font-option.active { border-color: var(--magenta); background: var(--magenta-pale); }
+.font-option-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--black);
+}
+.font-option-meta {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* Spacing/radius sliders */
+.slider-row {
+  margin-bottom: 20px;
+}
+.slider-row:last-child { margin-bottom: 0; }
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+.slider-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--black);
+}
+.slider-val {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--magenta);
+  font-family: monospace;
+}
+input[type="range"] {
+  width: 100%;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #e5e5e5;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--magenta);
+  cursor: pointer;
+  border: 2px solid var(--white);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  transition: transform 0.15s;
+}
+input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+/* Preview panel */
+.design-preview {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid #e5e5e5;
+  overflow: hidden;
+  grid-column: 1 / -1;
+}
+.design-preview-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #e5e5e5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.design-preview-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--black);
+}
+.design-preview-body {
+  padding: 24px;
+  background: #fafafa;
+}
+
+.preview-guest-header {
+  background: var(--preview-black, #0d0d0d);
+  padding: 14px 24px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.preview-emblem {
+  width: 28px; height: 28px;
+  border: 1.5px solid rgba(255,255,255,0.25);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 900;
+  color: var(--preview-accent, #e6007e);
+  letter-spacing: -1px;
+}
+.preview-wordmark {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.8);
+  margin-left: 8px;
+}
+.preview-hero {
+  background: var(--preview-black, #0d0d0d);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.preview-hero::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 160px; height: 160px;
+  background: radial-gradient(circle, rgba(230,0,126,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.preview-hero-h1 {
+  font-size: 24px;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.preview-hero-h1 span { color: var(--preview-accent, #e6007e); }
+.preview-hero-p {
+  font-size: 12px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.5);
+}
+.preview-body {
+  background: var(--preview-white, #ffffff);
+  padding: 20px 24px;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.preview-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border: 1.5px solid #ddd;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mid);
+  margin: 3px;
+  cursor: default;
+}
+.preview-chip.on {
+  border-color: var(--preview-accent, #e6007e);
+  background: var(--preview-accent, #e6007e);
+  color: var(--white);
+}
+.preview-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  background: var(--preview-accent, #e6007e);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: var(--preview-radius, 4px);
+  margin-top: 12px;
+  cursor: default;
+}
+
+/* Save design button */
+.design-save-bar {
+  padding: 20px 32px;
+  background: var(--white);
+  border-top: 1px solid #e5e5e5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.design-save-info {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 300;
+}
+.design-save-info strong { color: var(--black); font-weight: 700; }
+
+/* Animations */
+@keyframes slideUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     GUEST QUESTIONNAIRE SCREEN
+══════════════════════════════════════════════════════════ -->
+<div class="screen active" id="screen-guest">
+  <header class="guest-header">
+    <div class="hh-logo">
+      <div class="hh-emblem">HH</div>
+      <div class="hh-wordmark">Houston &amp; Hawkes</div>
+    </div>
+    <div class="guest-progress-wrap">
+      <div class="g-steps" id="gSteps"></div>
+      <div class="progress-txt" id="progressTxt"></div>
+    </div>
+  </header>
+
+  <div class="guest-hero">
+    <div class="hero-label">Palate Profile</div>
+    <h1>Tell us how<br>you <span>eat.</span></h1>
+    <p>Help our kitchen craft something personal. Every answer shapes the meal we build for you.</p>
+  </div>
+
+  <div class="guest-body">
+    <div id="guestForm"></div>
+    <div class="success-wrap" id="successWrap">
+      <div class="success-pill">Submitted</div>
+      <h2>We've got you.</h2>
+      <p>Your palate profile is in. Our kitchen will use this to build something just for you. See you at the table.</p>
+      <!-- AI Chef recommendation section: hidden until submission is processed -->
+      <div class="ai-chef-section" id="aiChefSection" style="display:none;">
+        <div class="chef-spinner" id="chefSpinner"></div>
+        <div class="ai-chef-message" id="aiChefMsg">Our AI chef is preparing your recommendation…</div>
+        <div class="ai-chef-recommend" id="aiChefRec" style="display:none;"><strong>AI Chef recommends:</strong> <span id="aiDishName"></span>
+          <div class="ai-chef-reason" id="aiChefReason" style="margin-top:6px;font-size:0.9em;color:var(--mid);"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     LOGIN SCREEN
+══════════════════════════════════════════════════════════ -->
+<div class="screen" id="screen-login">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="login-emblem">HH</div>
+      <span class="login-wordmark">Houston &amp; Hawkes</span>
+    </div>
+    <div class="login-title">Back of House</div>
+    <div class="login-sub">Staff access only</div>
+    <div class="login-field">
+      <label for="loginUser">Username</label>
+      <input type="text" id="loginUser" placeholder="Enter username" autocomplete="off">
+    </div>
+    <div class="login-field">
+      <label for="loginPass">Password</label>
+      <input type="password" id="loginPass" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div class="login-error" id="loginError">Incorrect credentials. Try again.</div>
+    <button class="btn-login" onclick="doLogin()">Sign In</button>
+    <div class="back-to-form" onclick="showGuest()">← Back to guest form</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     DASHBOARD SCREEN
+══════════════════════════════════════════════════════════ -->
+<div class="screen" id="screen-dashboard">
+  <header class="dash-header">
+    <div class="hh-logo">
+      <div class="hh-emblem" style="border-color:rgba(255,255,255,0.2);">HH</div>
+      <div class="hh-wordmark">Houston &amp; Hawkes</div>
+    </div>
+    <nav class="dash-nav">
+      <button class="dash-nav-btn active" onclick="switchTab('submissions', this)">Submissions</button>
+      <button class="dash-nav-btn" onclick="switchTab('questions', this)">Questions</button>
+      <button class="dash-nav-btn" onclick="switchTab('design', this)">Design</button>
+    </nav>
+    <div class="dash-actions">
+      <button class="btn-sm" onclick="exportCSV()">Export CSV</button>
+      <button class="btn-sm" onclick="clearData()">Clear Data</button>
+      <button class="btn-sm" onclick="showGuest()">Guest Form ↗</button>
+      <button class="btn-sm" onclick="showLogin(); logout()">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- SUBMISSIONS TAB -->
+  <div class="dash-tab active" id="tab-submissions">
+    <div class="stats-row" id="statsRow"></div>
+    <div class="table-wrap">
+      <div class="table-header">
+        <div class="table-title">All Submissions</div>
+        <input type="text" class="search-input" id="searchInput" placeholder="Search by name…" oninput="renderSubmissionsTable()">
+      </div>
+      <div id="submissionsTableWrap"></div>
+    </div>
+  </div>
+
+  <!-- QUESTIONS TAB -->
+  <div class="dash-tab" id="tab-questions">
+    <div class="editor-wrap">
+      <div>
+        <div class="q-list">
+          <div class="q-list-header">
+            <div class="q-list-title">Question Bank</div>
+            <button class="btn-sm btn-sm-magenta" onclick="newQuestion()">+ Add Question</button>
+          </div>
+          <div class="q-list-body" id="questionList"></div>
+        </div>
+      </div>
+      <div class="editor-panel" id="editorPanel">
+        <div class="editor-panel-header">
+          <div class="editor-panel-title" id="editorPanelTitle">Select a question</div>
+          <div class="editor-panel-sub" id="editorPanelSub">Click any question to edit it</div>
+        </div>
+        <div class="editor-panel-body" id="editorPanelBody">
+          <div class="empty-state" style="padding:32px 0; text-align:center;">
+            <div style="font-size:28px;margin-bottom:8px;">✏️</div>
+            <div style="font-size:13px;font-weight:600;color:var(--black)">Pick a question to edit</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;">or add a new one above</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESIGN TAB -->
+  <div class="dash-tab" id="tab-design">
+    <div class="design-grid">
+
+      <!-- Preset Themes -->
+      <div class="design-card">
+        <div class="design-card-header">
+          <div class="design-card-title">Preset Themes</div>
+          <div class="design-card-sub">One-click palettes for the guest form</div>
+        </div>
+        <div class="design-card-body">
+          <div class="theme-grid" id="themeGrid"></div>
+        </div>
+      </div>
+
+      <!-- Colour Controls -->
+      <div class="design-card">
+        <div class="design-card-header">
+          <div class="design-card-title">Colours</div>
+          <div class="design-card-sub">Fine-tune individual colour values</div>
+        </div>
+        <div class="design-card-body" id="colorControls"></div>
+      </div>
+
+      <!-- Typography -->
+      <div class="design-card">
+        <div class="design-card-header">
+          <div class="design-card-title">Typography</div>
+          <div class="design-card-sub">Choose the typeface used across the guest form</div>
+        </div>
+        <div class="design-card-body" id="fontControls"></div>
+      </div>
+
+      <!-- Shape & Spacing -->
+      <div class="design-card">
+        <div class="design-card-header">
+          <div class="design-card-title">Shape &amp; Spacing</div>
+          <div class="design-card-sub">Border radius and element spacing</div>
+        </div>
+        <div class="design-card-body" id="shapeControls"></div>
+      </div>
+
+      <!-- Site Text -->
+      <div class="design-card">
+        <div class="design-card-header">
+          <div class="design-card-title">Site Text</div>
+          <div class="design-card-sub">Edit headings, labels and messages</div>
+        </div>
+        <div class="design-card-body" id="siteTextControls"></div>
+      </div>
+
+      <!-- Images -->
+      <div class="design-card">
+        <div class="design-card-header">
+          <div class="design-card-title">Images</div>
+          <div class="design-card-sub">Upload a logo or hero background</div>
+        </div>
+        <div class="design-card-body" id="imageControls"></div>
+      </div>
+
+      <!-- Live Preview -->
+      <div class="design-preview">
+        <div class="design-preview-header">
+          <div class="design-preview-title">Live Preview</div>
+          <div style="font-size:11px;color:var(--muted);">Updates in real-time as you customise</div>
+        </div>
+        <div class="design-preview-body">
+          <div class="preview-guest-header" id="previewHeader">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="preview-emblem" id="previewEmblem">HH</div>
+              <div class="preview-wordmark">Houston &amp; Hawkes</div>
+            </div>
+            <div style="font-size:10px;font-weight:600;letter-spacing:0.12em;color:rgba(255,255,255,0.35);text-transform:uppercase;">Step 1 of 6</div>
+          </div>
+          <div class="preview-hero" id="previewHero">
+            <div class="preview-hero-h1" id="previewH1">Tell us how<br>you <span id="previewH1Span">eat.</span></div>
+            <div class="preview-hero-p">Help our kitchen craft something personal.</div>
+          </div>
+          <div class="preview-body" id="previewBody">
+            <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:10px;">Dietary Requirements</div>
+            <div>
+              <span class="preview-chip">Vegetarian</span>
+              <span class="preview-chip on" id="previewChipOn">Gluten-Free</span>
+              <span class="preview-chip">Vegan</span>
+              <span class="preview-chip">No Restrictions</span>
+            </div>
+            <div>
+              <button class="preview-btn" id="previewBtn">Submit Profile <span>→</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="design-save-bar">
+      <div class="design-save-info">Changes are applied to the guest form <strong>immediately</strong>. Use Reset to restore original settings.</div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn-sm" onclick="resetDesign()" style="border-color:rgba(0,0,0,0.2);color:var(--mid);">Reset to Default</button>
+        <button class="btn-sm btn-sm-magenta" onclick="saveDesign()">Save &amp; Apply</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- SUBMISSION DETAIL MODAL -->
+<div class="modal-overlay" id="subModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-name" id="modalName">—</div>
+        <div class="modal-date" id="modalDate">—</div>
+      </div>
+      <button class="btn-close-modal" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer">
+      <button class="btn-sm" onclick="closeModal()" style="border-color:rgba(0,0,0,0.2);color:var(--mid);">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+// DATA STORE
+// ══════════════════════════════════════════════════════════════
+
+const USERS = { 'admin': 'hh2024', 'team': 'hh2024', 'houston': 'hawkes' };
+
+let questions = [
+  // Collect the guest's name as the first question.  This single‑line input allows personalisation of the AI chef message.
+  {
+    id: 11,
+    section: 'About You',
+    active: true,
+    text: 'What is your name?',
+    type: 'text',
+    placeholder: 'e.g. Sophie Hartley',
+    extra: null
+  },
+  {
+    id: 1, section: 'Dietary', active: true,
+    text: 'Any dietary requirements or allergies we should know about?',
+    type: 'chips',
+    options: ['Vegetarian','Vegan','Pescatarian','Gluten-Free','Dairy-Free','Nut Allergy','Shellfish Allergy','Egg Allergy','Halal','Kosher','No Restrictions'],
+    extra: { label: 'Anything else we should flag?', placeholder: 'e.g. severe sesame allergy, garlic intolerance…' }
+  },
+  {
+    id: 2, section: 'Cuisine', active: true,
+    text: 'Which cuisines excite you most?',
+    type: 'chips',
+    options: ['French','Italian','Japanese','Middle Eastern','South Asian','Mediterranean','Nordic','Latin American','Modern British','Peruvian','West African','Chinese'],
+    extra: null
+  },
+  {
+    id: 3, section: 'Flavour', active: true,
+    text: 'Rate your flavour preferences',
+    type: 'scales',
+    scales: [
+      { id: 'rich', label: 'Richness & Indulgence', val: 3 },
+      { id: 'heat', label: 'Heat & Spice', val: 2 },
+      { id: 'umami', label: 'Umami & Savouriness', val: 3 },
+      { id: 'acidity', label: 'Brightness & Acidity', val: 3 },
+      { id: 'sweet', label: 'Sweetness', val: 2 }
+    ],
+    extra: null
+  },
+  {
+    id: 4, section: 'Flavour', active: true,
+    text: 'Your star ingredients — and your no-go list',
+    type: 'two-text',
+    labels: ['Ingredients you love', 'Ingredients to avoid'],
+    placeholders: ['e.g. black truffle, burrata, heritage tomatoes…', 'e.g. blue cheese, liver, coriander…'],
+    extra: null
+  },
+  {
+    id: 5, section: 'Memories', active: true,
+    text: 'A meal that moved you',
+    type: 'textarea',
+    placeholder: 'A dish, a restaurant, a moment — what made it unforgettable?',
+    extra: null
+  },
+  {
+    id: 6, section: 'About You', active: true,
+    text: 'Your details',
+    type: 'contact',
+    extra: null
+  }
+  ,
+  // New interactive questions to enrich the palate journey.  Guests can
+  // reorder their favourite comfort foods, share dining habits and
+  // attitudes toward local sourcing and sustainability.  Administrators
+  // can add, remove or amend these questions via the dashboard.
+  {
+    id: 7, section: 'Comfort Foods', active: true,
+    text: 'Rank your comfort foods from most to least crave‑worthy',
+    type: 'rank',
+    options: ['Ramen','Mac & Cheese','Sushi','Tacos','Chocolate Fondant'],
+    extra: null
+  },
+  {
+    id: 8, section: 'Habits', active: true,
+    text: 'How often do you eat out?',
+    type: 'radio',
+    options: ['Rarely','1–2 times per week','3–5 times per week','Almost daily'],
+    extra: null
+  },
+  {
+    id: 9, section: 'Local vs Global', active: true,
+    text: 'Do you prefer local or imported produce?',
+    type: 'radio',
+    options: ['Local produce','Imported produce','No preference'],
+    extra: null
+  },
+  {
+    id: 10, section: 'Sustainability', active: true,
+    text: 'How important is sustainability in your food choices?',
+    type: 'radio',
+    options: ['Not important','Somewhat important','Very important','Essential'],
+    extra: null
+  }
+];
+
+// Advance the nextQuestionId to account for the additional seed questions (including the name question).
+let nextQuestionId = 12;
+let editingQuestionId = null;
+
+let submissions = [
+  {
+    id: 1, name: 'Sophie Hartley', email: 'sophie@example.com',
+    event: 'Private Dinner', date: '14 Feb 2025',
+    data: {
+      1: { chips: ['Gluten-Free','Dairy-Free'], extra: '' },
+      2: { chips: ['Japanese','Nordic','French'] },
+      3: { scales: { rich: 4, heat: 1, umami: 5, acidity: 3, sweet: 2 } },
+      4: { a: 'Black truffle, aged parmesan, langoustine', b: 'Coriander, blue cheese' },
+      5: { text: 'Dinner at Noma in 2019. The reindeer moss course — I still think about it.' },
+      6: { name: 'Sophie Hartley', email: 'sophie@example.com' }
+    }
+  },
+  {
+    id: 2, name: 'James Okafor', email: 'j.okafor@example.com',
+    event: 'Corporate Tasting', date: '20 Mar 2025',
+    data: {
+      1: { chips: ['No Restrictions'], extra: '' },
+      2: { chips: ['West African','Latin American','Modern British'] },
+      3: { scales: { rich: 5, heat: 4, umami: 4, acidity: 2, sweet: 3 } },
+      4: { a: 'Scotch bonnet, suya spice, jollof', b: 'Liver, very sweet desserts' },
+      5: { text: 'My grandmother\'s egusi soup. Nothing has come close.' },
+      6: { name: 'James Okafor', email: 'j.okafor@example.com' }
+    }
+  },
+  {
+    id: 3, name: 'Miriam Leclerc', email: 'miriam@example.com',
+    event: 'Private Dinner', date: '2 Apr 2025',
+    data: {
+      1: { chips: ['Vegetarian'], extra: 'Also avoiding eggs' },
+      2: { chips: ['French','Mediterranean','South Asian'] },
+      3: { scales: { rich: 3, heat: 2, umami: 3, acidity: 4, sweet: 1 } },
+      4: { a: 'Burrata, heritage tomatoes, haricots verts', b: 'Eggs in any form' },
+      5: { text: 'A small trattoria in Lyon. Simple pasta with butter and sage. Perfect.' },
+      6: { name: 'Miriam Leclerc', email: 'miriam@example.com' }
+    }
+  }
+];
+
+let nextSubmissionId = 4;
+
+const scaleLabels = { 1: 'Low', 2: 'Mild', 3: 'Medium', 4: 'High', 5: 'Intense' };
+
+// ══════════════════════════════════════════════════════════════
+// DESIGN STATE
+// ══════════════════════════════════════════════════════════════
+
+const DEFAULT_DESIGN = {
+  accent: '#e6007e',
+  background: '#0d0d0d',
+  pageBackground: '#ffffff',
+  font: 'Figtree',
+  radius: 4,
+  spacing: 16
+};
+
+// Default copy/labels for the guest form. These values populate the hero, button and success messages.
+const DEFAULT_TEXT = {
+  heroLabel: 'Palate Profile',
+  heroTitle: 'Tell us how<br>you <span>eat.</span>',
+  heroSubtext: 'Help our kitchen craft something personal. Every answer shapes the meal we build for you.',
+  submitButton: 'Submit my palate profile',
+  successTitle: "We've got you.",
+  successSubtext: 'Your palate profile is in. Our kitchen will use this to build something just for you. See you at the table.'
+};
+
+// Holds the current site copy. Loaded from localStorage or defaults.
+let siteText = { ...DEFAULT_TEXT };
+
+let currentDesign = { ...DEFAULT_DESIGN };
+
+// Holds custom uploaded images (logo and hero background). These are stored as data URIs
+// and persisted in localStorage. If blank, the default emblem/wordmark and solid
+// backgrounds are used.
+let customImages = { logo: '', heroBg: '' };
+
+const THEMES = [
+  {
+    name: 'Original',
+    accent: '#e6007e',
+    background: '#0d0d0d',
+    pageBackground: '#ffffff',
+    font: 'Figtree',
+    radius: 4
+  },
+  {
+    name: 'Midnight',
+    accent: '#7c6af7',
+    background: '#0a0a1a',
+    pageBackground: '#ffffff',
+    font: 'Figtree',
+    radius: 6
+  },
+  {
+    name: 'Amber',
+    accent: '#c77c00',
+    background: '#1a1209',
+    pageBackground: '#fffdf7',
+    font: 'Figtree',
+    radius: 2
+  },
+  {
+    name: 'Forest',
+    accent: '#2d6a4f',
+    background: '#0d1f17',
+    pageBackground: '#f8fdf9',
+    font: 'Figtree',
+    radius: 8
+  },
+  {
+    name: 'Slate',
+    accent: '#e87040',
+    background: '#1c2333',
+    pageBackground: '#ffffff',
+    font: 'Figtree',
+    radius: 4
+  },
+  {
+    name: 'Rose',
+    accent: '#c2345a',
+    background: '#1a0d10',
+    pageBackground: '#fff8f9',
+    font: 'Figtree',
+    radius: 12
+  }
+];
+
+const FONTS = [
+  { name: 'Figtree', label: 'Figtree', meta: 'Geometric sans-serif — current' },
+  { name: 'Playfair Display', label: 'Playfair Display', meta: 'Elegant serif — editorial' },
+  { name: 'DM Sans', label: 'DM Sans', meta: 'Clean humanist — minimal' },
+  { name: 'Cormorant Garamond', label: 'Cormorant Garamond', meta: 'Refined serif — luxury' }
+];
+
+const COLOR_CONTROLS = [
+  { key: 'accent', label: 'Accent', sub: 'Chips, buttons, highlights' },
+  { key: 'background', label: 'Header / Hero', sub: 'Dark panel background' },
+  { key: 'pageBackground', label: 'Page Background', sub: 'Form body background' }
+];
+
+// ══════════════════════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════════════════════
+
+function showGuest() {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-guest').classList.add('active');
+}
+
+function showLogin() {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-login').classList.add('active');
+  setTimeout(() => document.getElementById('loginUser').focus(), 100);
+}
+
+function showDashboard() {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-dashboard').classList.add('active');
+  renderSubmissionsTable();
+  renderStats();
+  renderQuestionList();
+  resetEditorPanel();
+  renderDesignTab();
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.dash-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.dash-nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+  if (name === 'design') renderDesignTab();
+}
+
+function logout() {
+  // just navigate to login — called in the Sign Out button
+}
+
+// ══════════════════════════════════════════════════════════════
+// AUTH
+// ══════════════════════════════════════════════════════════════
+
+function doLogin() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  const err = document.getElementById('loginError');
+  if (USERS[u] && USERS[u] === p) {
+    err.classList.remove('show');
+    document.getElementById('loginUser').value = '';
+    document.getElementById('loginPass').value = '';
+    showDashboard();
+  } else {
+    err.classList.add('show');
+  }
+}
+
+// ══════════════════════════════════════════════════════════════
+// GUEST FORM RENDERING
+// ══════════════════════════════════════════════════════════════
+
+function renderGuestForm() {
+  const form = document.getElementById('guestForm');
+  const active = questions.filter(q => q.active);
+
+  // Update progress steps
+  const stepsEl = document.getElementById('gSteps');
+  const progressTxt = document.getElementById('progressTxt');
+  stepsEl.innerHTML = active.map((q, i) => `<div class="g-step" data-idx="${i}"></div>`).join('');
+  if (stepsEl.children[0]) stepsEl.children[0].classList.add('active');
+  progressTxt.textContent = `1 / ${active.length}`;
+
+  let html = '';
+  active.forEach((q, i) => {
+    html += `<div class="q-section" id="qs-${q.id}">`;
+    html += `<div class="q-section-head">
+      <div class="q-num">${i + 1}</div>
+      <div class="q-section-title">${q.section}</div>
+      <div class="q-section-hint">${q.type === 'chips' ? 'Select all that apply' : q.type === 'radio' ? 'Choose one' : q.type === 'scales' ? 'Drag or click' : q.type === 'rank' ? 'Drag to order' : ''}</div>
+    </div>`;
+
+    if (q.type === 'chips') {
+      html += `<div class="q-item">
+        <label class="q-label">${q.text}</label>
+        <div class="chip-wrap">
+          ${(q.options || []).map(o => `<button class="chip" type="button" onclick="toggleChip(this, ${q.id})">${o}</button>`).join('')}
+        </div>`;
+      if (q.extra) {
+        html += `<div style="margin-top:14px;"><label class="q-sublabel">${q.extra.label}</label><textarea placeholder="${q.extra.placeholder}" id="extra-${q.id}" rows="2" style="resize:none;height:80px;"></textarea></div>`;
+      }
+      html += `</div>`;
+
+    } else if (q.type === 'radio') {
+      html += `<div class="q-item">
+        <label class="q-label">${q.text}</label>
+        <div class="radio-wrap">
+          ${(q.options || []).map(o => `<button class="radio-pill" type="button" onclick="selectRadio(this, ${q.id})">${o}</button>`).join('')}
+        </div></div>`;
+
+    } else if (q.type === 'scales') {
+      html += `<div class="q-item"><label class="q-label">${q.text}</label>`;
+      (q.scales || []).forEach(sc => {
+        html += `<div class="scale-row">
+          <div class="scale-name">${sc.label}</div>
+          <div class="scale-pips" id="pips-${q.id}-${sc.id}">
+            ${[1,2,3,4,5].map(n => `<div class="pip${n <= sc.val ? ' on' : ''}" onclick="setPip(${q.id}, '${sc.id}', ${n})"></div>`).join('')}
+          </div>
+          <div class="scale-val" id="pipval-${q.id}-${sc.id}">${scaleLabels[sc.val]}</div>
+        </div>`;
+      });
+      html += `</div>`;
+
+    } else if (q.type === 'two-text') {
+      html += `<div class="q-item">
+        <label class="q-label">${q.text}</label>
+        <div class="input-row">
+          <div>
+            <label class="q-sublabel">${(q.labels||['Field A','Field B'])[0]}</label>
+            <textarea placeholder="${(q.placeholders||['',''])[0]}" id="tt-a-${q.id}" rows="3" style="height:90px;"></textarea>
+          </div>
+          <div>
+            <label class="q-sublabel">${(q.labels||['Field A','Field B'])[1]}</label>
+            <textarea placeholder="${(q.placeholders||['',''])[1]}" id="tt-b-${q.id}" rows="3" style="height:90px;"></textarea>
+          </div>
+        </div></div>`;
+
+    } else if (q.type === 'text') {
+      // Single‑line text input for simple answers (e.g. guest name)
+      html += `<div class="q-item">
+        <label class="q-label">${q.text}</label>
+        <input type="text" id="t-${q.id}" placeholder="${q.placeholder || ''}" style="width:100%;padding:12px;border:1px solid var(--light);border-radius:var(--radius);font-size:14px;">
+      </div>`;
+
+    } else if (q.type === 'textarea') {
+      // For textarea questions, present a flip card that invites the user to click before revealing the input.
+      html += `<div class="q-item">
+        <label class="q-label">${q.text}</label>
+        <div class="flip-card" onclick="this.classList.add('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="flip-prompt">Tap to type your answer…</div>
+            </div>
+            <div class="flip-card-back">
+              <textarea placeholder="${q.placeholder || ''}" id="ta-${q.id}" rows="4" style="width:100%;height:100%;"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>`;
+
+    } else if (q.type === 'contact') {
+    } else if (q.type === 'rank') {
+      html += `<div class="q-item">
+        <label class="q-label">${q.text}</label>
+        <div class="rank-list" id="rank-${q.id}">
+          ${(q.options || []).map((o, idx) => `<div class="rank-item" data-qid="${q.id}" data-idx="${idx}" draggable="true" ondragstart="onRankDragStart(event)" ondragover="onRankDragOver(event)" ondrop="onRankDrop(event)">${o}</div>`).join('')}
+        </div>
+        <div class="rank-instructions">Drag items to reorder from most to least.</div>
+      </div>`;
+    } else if (q.type === 'contact') {
+      html += `<div class="q-item">
+        <label class="q-label">Your details</label>
+        <div class="input-row">
+          <div>
+            <label class="q-sublabel">Full name</label>
+            <input type="text" id="contact-name" placeholder="e.g. Sophie Hartley">
+          </div>
+          <div>
+            <label class="q-sublabel">Email address</label>
+            <input type="email" id="contact-email" placeholder="e.g. sophie@example.com">
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <label class="q-sublabel">Event / booking reference (optional)</label>
+          <input type="text" id="contact-event" placeholder="e.g. Saturday Private Dinner">
+        </div>
+      </div>`;
+    }
+
+    if (i < active.length - 1) {
+      html += `<div class="hh-divider"><div class="hh-divider-dot"></div></div>`;
+    }
+    html += `</div>`;
+  });
+
+  html += `<div class="submit-zone">
+    <button class="btn-primary" type="button" onclick="submitForm()">
+      Submit my palate profile
+      <span class="btn-arrow">→</span>
+    </button>
+    <div class="submit-note">Your profile is shared only with the Houston &amp; Hawkes kitchen team.</div>
+  </div>`;
+
+  form.innerHTML = html;
+  updateProgress();
+  // Apply custom text to hero and button after form render
+  applySiteText();
+}
+
+function toggleChip(el, qid) {
+  el.classList.toggle('on');
+  updateProgress();
+}
+
+// Variables and handlers for ranking questions (drag-and-drop reordering)
+let rankDragData = null;
+
+function onRankDragStart(ev) {
+  const item = ev.target.closest('.rank-item');
+  if (!item) return;
+  rankDragData = {
+    qid: parseInt(item.dataset.qid),
+    idx: parseInt(item.dataset.idx)
+  };
+  // Provide feedback to the browser
+  ev.dataTransfer.effectAllowed = 'move';
+  try { ev.dataTransfer.setData('text/plain', ''); } catch (e) {}
+}
+
+function onRankDragOver(ev) {
+  ev.preventDefault();
+  const target = ev.target.closest('.rank-item');
+  if (!target) return;
+  // Add visual cue for drop
+  target.classList.add('drag-over');
+}
+
+function onRankDrop(ev) {
+  ev.preventDefault();
+  const target = ev.target.closest('.rank-item');
+  if (!target || !rankDragData) return;
+  // Remove any lingering drag-over classes
+  document.querySelectorAll('.rank-item.drag-over').forEach(el => el.classList.remove('drag-over'));
+  const qid = parseInt(target.dataset.qid);
+  const toIdx = parseInt(target.dataset.idx);
+  if (qid !== rankDragData.qid) return;
+  const fromIdx = rankDragData.idx;
+  if (fromIdx === toIdx) return;
+  const container = document.getElementById('rank-' + qid);
+  const items = Array.from(container.children);
+  // Remove item from its original position and insert at new position
+  const moved = items[fromIdx];
+  items.splice(fromIdx, 1);
+  items.splice(toIdx, 0, moved);
+  // Re-render the list and update data-idx attributes
+  items.forEach((el, i) => {
+    el.dataset.idx = i;
+    container.appendChild(el);
+  });
+  // Reset drag data
+  rankDragData = null;
+  updateProgress();
+}
+
+// ── Question reordering (drag and drop) ──
+let questionDragIndex = null;
+
+function onQDragStart(ev, idx) {
+  // Prevent triggering card click/edit when dragging
+  ev.stopPropagation();
+  questionDragIndex = idx;
+  if (ev.dataTransfer) {
+    ev.dataTransfer.effectAllowed = 'move';
+    try { ev.dataTransfer.setData('text/plain', ''); } catch (e) {}
+  }
+}
+
+function onQDragOver(ev) {
+  ev.preventDefault();
+  const card = ev.target.closest('.q-card');
+  if (card) card.classList.add('drag-over');
+}
+
+function onQDragLeave(ev) {
+  const card = ev.target.closest('.q-card');
+  if (card) card.classList.remove('drag-over');
+}
+
+function onQDrop(ev, idx) {
+  ev.preventDefault();
+  document.querySelectorAll('.q-card.drag-over').forEach(el => el.classList.remove('drag-over'));
+  if (questionDragIndex === null || questionDragIndex === idx) {
+    questionDragIndex = null;
+    return;
+  }
+  const moved = questions.splice(questionDragIndex, 1)[0];
+  questions.splice(idx, 0, moved);
+  questionDragIndex = null;
+  // Re-render list and guest form to reflect new order
+  renderQuestionList();
+  renderGuestForm();
+  saveData();
+}
+
+function selectRadio(el, qid) {
+  const wrap = el.closest('.radio-wrap');
+  wrap.querySelectorAll('.radio-pill').forEach(p => p.classList.remove('on'));
+  el.classList.add('on');
+  updateProgress();
+}
+
+function setPip(qid, scaleId, val) {
+  const pips = document.querySelectorAll(`#pips-${qid}-${scaleId} .pip`);
+  pips.forEach((p, i) => p.classList.toggle('on', i < val));
+  const valEl = document.getElementById(`pipval-${qid}-${scaleId}`);
+  if (valEl) valEl.textContent = scaleLabels[val];
+  // Update data
+  const q = questions.find(x => x.id === qid);
+  if (q && q.scales) {
+    const sc = q.scales.find(s => s.id === scaleId);
+    if (sc) sc.val = val;
+  }
+}
+
+function updateProgress() {
+  const active = questions.filter(q => q.active);
+  const steps = document.querySelectorAll('.g-step');
+  let answered = 0;
+  active.forEach((q, i) => {
+    let has = false;
+    if (q.type === 'chips') {
+      has = document.querySelectorAll(`#qs-${q.id} .chip.on`).length > 0;
+    } else if (q.type === 'radio') {
+      has = document.querySelectorAll(`#qs-${q.id} .radio-pill.on`).length > 0;
+    } else if (q.type === 'scales') {
+      has = true;
+    } else if (q.type === 'two-text') {
+      const a = document.getElementById(`tt-a-${q.id}`);
+      has = a && a.value.trim().length > 0;
+    } else if (q.type === 'textarea') {
+      const ta = document.getElementById(`ta-${q.id}`);
+      has = ta && ta.value.trim().length > 0;
+    } else if (q.type === 'text') {
+      const ti = document.getElementById(`t-${q.id}`);
+      has = ti && ti.value.trim().length > 0;
+    } else if (q.type === 'rank') {
+      // Ranking questions are considered answered when the list exists
+      has = true;
+    } else if (q.type === 'contact') {
+      const n = document.getElementById('contact-name');
+      has = n && n.value.trim().length > 0;
+    }
+    if (has) answered++;
+    if (steps[i]) {
+      steps[i].className = 'g-step' + (has ? ' done' : '');
+      if (!has && answered === i) steps[i].classList.add('active');
+    }
+  });
+  const txt = document.getElementById('progressTxt');
+  if (txt) txt.textContent = `${Math.min(answered + 1, active.length)} / ${active.length}`;
+}
+
+function submitForm() {
+  const active = questions.filter(q => q.active);
+  const data = {};
+
+  active.forEach(q => {
+    if (q.type === 'chips') {
+      const selected = [...document.querySelectorAll(`#qs-${q.id} .chip.on`)].map(c => c.textContent);
+      const extraEl = document.getElementById(`extra-${q.id}`);
+      data[q.id] = { chips: selected, extra: extraEl ? extraEl.value.trim() : '' };
+    } else if (q.type === 'radio') {
+      const sel = document.querySelector(`#qs-${q.id} .radio-pill.on`);
+      data[q.id] = { radio: sel ? sel.textContent : '' };
+    } else if (q.type === 'scales') {
+      const scales = {};
+      (q.scales || []).forEach(sc => {
+        const pips = document.querySelectorAll(`#pips-${q.id}-${sc.id} .pip.on`);
+        scales[sc.id] = pips.length;
+      });
+      data[q.id] = { scales };
+    } else if (q.type === 'two-text') {
+      const a = document.getElementById(`tt-a-${q.id}`);
+      const b = document.getElementById(`tt-b-${q.id}`);
+      data[q.id] = { a: a ? a.value.trim() : '', b: b ? b.value.trim() : '' };
+    } else if (q.type === 'textarea') {
+      const ta = document.getElementById(`ta-${q.id}`);
+      data[q.id] = { text: ta ? ta.value.trim() : '' };
+    } else if (q.type === 'text') {
+      const ti = document.getElementById(`t-${q.id}`);
+      data[q.id] = { text: ti ? ti.value.trim() : '' };
+    } else if (q.type === 'rank') {
+      const items = document.querySelectorAll(`#rank-${q.id} .rank-item`);
+      data[q.id] = { rank: [...items].map(el => el.textContent.trim()) };
+    } else if (q.type === 'contact') {
+      const name = document.getElementById('contact-name');
+      const email = document.getElementById('contact-email');
+      const event = document.getElementById('contact-event');
+      data[q.id] = {
+        name: name ? name.value.trim() : 'Guest',
+        email: email ? email.value.trim() : '',
+        event: event ? event.value.trim() : ''
+      };
+    }
+  });
+
+  const contactData = data[6] || {};
+  const sub = {
+    id: nextSubmissionId++,
+    name: contactData.name || 'Anonymous Guest',
+    email: contactData.email || '',
+    event: contactData.event || 'General',
+    date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
+    data
+  };
+  submissions.unshift(sub);
+
+  // Persist submissions to localStorage
+  saveData();
+
+  // Hide the form and show the success message
+  document.getElementById('guestForm').style.display = 'none';
+  const successWrapEl = document.getElementById('successWrap');
+  successWrapEl.classList.add('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Trigger the AI chef animation and recommendation
+  showAIChef(sub);
+}
+
+// ══════════════════════════════════════════════════════════════
+// DASHBOARD — SUBMISSIONS
+// ══════════════════════════════════════════════════════════════
+
+function renderStats() {
+  const row = document.getElementById('statsRow');
+  const dietary = submissions.filter(s => s.data[1] && s.data[1].chips && !s.data[1].chips.includes('No Restrictions')).length;
+  row.innerHTML = `
+    <div class="stat-card"><div class="stat-val magenta">${submissions.length}</div><div class="stat-label">Total Submissions</div></div>
+    <div class="stat-card"><div class="stat-val black">${dietary}</div><div class="stat-label">Dietary Requirements</div></div>
+    <div class="stat-card"><div class="stat-val black">${[...new Set(submissions.map(s => s.event))].length}</div><div class="stat-label">Distinct Events</div></div>
+  `;
+}
+
+function renderSubmissionsTable() {
+  const query = (document.getElementById('searchInput') ? document.getElementById('searchInput').value : '').toLowerCase();
+  const filtered = submissions.filter(s => s.name.toLowerCase().includes(query) || s.email.toLowerCase().includes(query));
+  const wrap = document.getElementById('submissionsTableWrap');
+
+  if (!filtered.length) {
+    wrap.innerHTML = `<div class="empty-state"><div class="empty-icon">📭</div><div class="empty-title">No submissions yet</div><div class="empty-sub">Guest submissions will appear here.</div></div>`;
+    return;
+  }
+
+  let html = `<table><thead><tr>
+    <th>Name</th><th>Event</th><th>Date</th><th>Dietary</th><th>Cuisines</th><th></th>
+  </tr></thead><tbody>`;
+
+  filtered.forEach(s => {
+    const dietary = s.data[1] && s.data[1].chips ? s.data[1].chips.filter(c => c !== 'No Restrictions').map(c => `<span class="tag tag-magenta">${c}</span>`).join('') : '<span style="color:var(--muted);font-size:12px;">—</span>';
+    const cuisine = s.data[2] && s.data[2].chips ? s.data[2].chips.slice(0, 3).map(c => `<span class="tag tag-teal">${c}</span>`).join('') + (s.data[2].chips.length > 3 ? `<span class="tag tag-black">+${s.data[2].chips.length - 3}</span>` : '') : '<span style="color:var(--muted);font-size:12px;">—</span>';
+    html += `<tr>
+      <td><strong style="font-weight:700;">${s.name}</strong><br><span style="color:var(--muted);font-size:11px;">${s.email}</span></td>
+      <td>${s.event}</td>
+      <td style="white-space:nowrap;color:var(--muted);">${s.date}</td>
+      <td>${dietary}</td>
+      <td>${cuisine}</td>
+      <td><button class="btn-view" onclick="openSubmission(${s.id})">View</button></td>
+    </tr>`;
+  });
+
+  html += '</tbody></table>';
+  wrap.innerHTML = html;
+}
+
+function openSubmission(id) {
+  const s = submissions.find(x => x.id === id);
+  if (!s) return;
+
+  document.getElementById('modalName').textContent = s.name;
+  document.getElementById('modalDate').textContent = `${s.event} · ${s.date}`;
+
+  const body = document.getElementById('modalBody');
+  let html = '';
+
+  questions.filter(q => q.active && s.data[q.id]).forEach(q => {
+    const d = s.data[q.id];
+    html += `<div class="modal-section"><div class="modal-section-title">${q.section} — ${q.text}</div>`;
+
+    if (q.type === 'chips' && d.chips) {
+      html += `<div class="modal-tags">${d.chips.map(c => `<span class="tag tag-magenta">${c}</span>`).join('')}</div>`;
+      if (d.extra) html += `<div class="modal-value" style="margin-top:8px">${d.extra}</div>`;
+    } else if (q.type === 'radio') {
+      html += `<span class="tag tag-black">${d.radio}</span>`;
+    } else if (q.type === 'scales') {
+      html += `<div class="modal-tags">${Object.entries(d.scales).map(([k,v]) => {
+        const sc = q.scales.find(x => x.id === k);
+        return `<span class="tag tag-amber">${sc ? sc.label : k}: ${scaleLabels[v]}</span>`;
+      }).join('')}</div>`;
+    } else if (q.type === 'two-text') {
+      if (d.a) html += `<div class="modal-value"><strong>Loves:</strong> ${d.a}</div>`;
+      if (d.b) html += `<div class="modal-value"><strong>Avoids:</strong> ${d.b}</div>`;
+    } else if (q.type === 'textarea') {
+      html += `<div class="modal-value">${d.text || '<em style="color:var(--muted)">Not answered</em>'}</div>`;
+    } else if (q.type === 'rank') {
+      html += `<ol class="modal-rank">
+        ${(d.rank || []).map(item => `<li>${item}</li>`).join('')}
+      </ol>`;
+    } else if (q.type === 'contact') {
+      html += `<div class="modal-value">${d.name || ''} · ${d.email || ''}</div>`;
+    }
+
+    html += '</div>';
+  });
+
+  body.innerHTML = html || '<p style="color:var(--muted);font-size:14px">No data recorded.</p>';
+  document.getElementById('subModal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('subModal').classList.remove('open');
+}
+
+// ══════════════════════════════════════════════════════════════
+// DASHBOARD — QUESTION EDITOR
+// ══════════════════════════════════════════════════════════════
+
+function renderQuestionList() {
+  const list = document.getElementById('questionList');
+  list.innerHTML = '';
+  questions.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'q-card' + (editingQuestionId === q.id ? ' active' : '');
+    // Enable drag-and-drop reordering of questions
+    card.draggable = true;
+    card.addEventListener('dragstart', (e) => onQDragStart(e, i));
+    card.addEventListener('dragover', (e) => onQDragOver(e));
+    card.addEventListener('dragleave', (e) => onQDragLeave(e));
+    card.addEventListener('drop', (e) => onQDrop(e, i));
+    card.innerHTML = `
+      <div class="q-card-num">${i + 1}</div>
+      <div class="q-card-content">
+        <div class="q-card-section">${q.section}</div>
+        <div class="q-card-text">${q.text}</div>
+        <div class="q-card-type">${q.type}${q.active ? '' : ' · hidden'}</div>
+      </div>
+      <div class="q-card-actions">
+        <button class="btn-icon btn-icon-edit" onclick="editQuestion(${q.id}, event)" title="Edit">✏️</button>
+        <button class="btn-icon btn-icon-del" onclick="deleteQuestion(${q.id}, event)" title="Delete">×</button>
+      </div>
+    `;
+    card.addEventListener('click', (e) => {
+      if (!e.target.closest('.btn-icon')) editQuestion(q.id, e);
+    });
+    list.appendChild(card);
+  });
+}
+
+function editQuestion(id, e) {
+  if (e) e.stopPropagation();
+  editingQuestionId = id;
+  const q = questions.find(x => x.id === id);
+  if (!q) return;
+  renderQuestionList();
+  renderEditorPanel(q);
+}
+
+function newQuestion() {
+  const q = {
+    id: nextQuestionId++,
+    section: 'Custom',
+    active: true,
+    text: 'New question',
+    type: 'textarea',
+    placeholder: 'Your answer here…',
+    extra: null
+  };
+  questions.push(q);
+  editQuestion(q.id, null);
+  renderQuestionList();
+  saveData();
+  toast('New question added', 'magenta');
+}
+
+function deleteQuestion(id, e) {
+  if (e) e.stopPropagation();
+  questions = questions.filter(q => q.id !== id);
+  if (editingQuestionId === id) {
+    editingQuestionId = null;
+    resetEditorPanel();
+  }
+  renderQuestionList();
+  renderGuestForm();
+  saveData();
+  toast('Question removed');
+}
+
+function resetEditorPanel() {
+  document.getElementById('editorPanelTitle').textContent = 'Select a question';
+  document.getElementById('editorPanelSub').textContent = 'Click any question to edit it';
+  document.getElementById('editorPanelBody').innerHTML = `<div class="empty-state" style="padding:32px 0;text-align:center;"><div style="font-size:28px;margin-bottom:8px;">✏️</div><div style="font-size:13px;font-weight:600;color:var(--black)">Pick a question to edit</div><div style="font-size:12px;color:var(--muted);margin-top:4px;">or add a new one above</div></div>`;
+}
+
+function renderEditorPanel(q) {
+  document.getElementById('editorPanelTitle').textContent = 'Editing Question';
+  document.getElementById('editorPanelSub').textContent = q.section + ' section';
+
+  const optionsHTML = (q.options || []).map((o, i) => `
+    <div class="option-item">
+      <input type="text" value="${o}" data-optidx="${i}">
+      <button class="btn-icon btn-icon-del" onclick="removeOption(${i})" title="Remove">×</button>
+    </div>
+  `).join('');
+
+  const showOptions = ['chips','radio','rank'].includes(q.type);
+
+  document.getElementById('editorPanelBody').innerHTML = `
+    <div class="field-group">
+      <label class="field-label">Section</label>
+      <input class="field-input" id="eq-section" type="text" value="${q.section}">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Question text</label>
+      <textarea class="field-input field-textarea" id="eq-text">${q.text}</textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Question type</label>
+      <select class="field-input" id="eq-type" onchange="handleTypeChange()">
+        <option value="chips" ${q.type==='chips'?'selected':''}>Chips (multi-select)</option>
+        <option value="radio" ${q.type==='radio'?'selected':''}>Radio (single select)</option>
+        <option value="text" ${q.type==='text'?'selected':''}>Text (single line)</option>
+        <option value="textarea" ${q.type==='textarea'?'selected':''}>Free text</option>
+        <option value="scales" ${q.type==='scales'?'selected':''}>Scales</option>
+        <option value="two-text" ${q.type==='two-text'?'selected':''}>Two text fields</option>
+        <option value="rank" ${q.type==='rank'?'selected':''}>Rank list (drag to reorder)</option>
+      </select>
+    </div>
+    <div class="field-group" id="eq-options-wrap" style="${showOptions?'':'display:none'}">
+      <label class="field-label">Options</label>
+      <div class="options-list" id="eq-options-list">${optionsHTML}</div>
+      <button class="btn-add-option" onclick="addOption()">+ Add option</button>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Visibility</label>
+      <div class="toggle-row">
+        <div><div class="toggle-label">Show on guest form</div><div class="toggle-sub">Uncheck to hide without deleting</div></div>
+        <label class="toggle">
+          <input type="checkbox" id="eq-active" ${q.active ? 'checked' : ''}>
+          <div class="toggle-track"><div class="toggle-thumb"></div></div>
+        </label>
+      </div>
+    </div>
+    <div class="editor-actions">
+      <button class="btn-save" onclick="saveQuestion()">Save Changes</button>
+      <button class="btn-cancel-edit" onclick="cancelEdit()">Cancel</button>
+    </div>
+  `;
+}
+
+function handleTypeChange() {
+  const type = document.getElementById('eq-type').value;
+  const wrap = document.getElementById('eq-options-wrap');
+  if (wrap) wrap.style.display = ['chips','radio','rank'].includes(type) ? '' : 'none';
+}
+
+function addOption() {
+  const list = document.getElementById('eq-options-list');
+  const idx = list.children.length;
+  const item = document.createElement('div');
+  item.className = 'option-item';
+  item.innerHTML = `<input type="text" value="New option" data-optidx="${idx}"><button class="btn-icon btn-icon-del" onclick="removeOption(${idx})" title="Remove">×</button>`;
+  list.appendChild(item);
+}
+
+function removeOption(idx) {
+  const list = document.getElementById('eq-options-list');
+  const items = list.querySelectorAll('.option-item');
+  if (items[idx]) items[idx].remove();
+}
+
+function saveQuestion() {
+  const q = questions.find(x => x.id === editingQuestionId);
+  if (!q) return;
+
+  q.section = document.getElementById('eq-section').value.trim() || q.section;
+  q.text = document.getElementById('eq-text').value.trim() || q.text;
+  q.type = document.getElementById('eq-type').value;
+  q.active = document.getElementById('eq-active').checked;
+
+  if (['chips','radio','rank'].includes(q.type)) {
+    const optInputs = document.querySelectorAll('#eq-options-list .option-item input');
+    q.options = [...optInputs].map(i => i.value.trim()).filter(Boolean);
+  }
+
+  editingQuestionId = null;
+  renderQuestionList();
+  renderGuestForm();
+  resetEditorPanel();
+  saveData();
+  toast('Question saved', 'magenta');
+}
+
+function cancelEdit() {
+  editingQuestionId = null;
+  renderQuestionList();
+  resetEditorPanel();
+}
+
+// ══════════════════════════════════════════════════════════════
+// EXPORT
+// ══════════════════════════════════════════════════════════════
+
+function exportCSV() {
+  if (!submissions.length) { toast('No submissions to export'); return; }
+
+  const headers = ['Name', 'Email', 'Event', 'Date', 'Dietary', 'Cuisines', 'Notes'];
+  const rows = submissions.map(s => {
+    const dietary = (s.data[1] && s.data[1].chips) ? s.data[1].chips.join('; ') : '';
+    const cuisine = (s.data[2] && s.data[2].chips) ? s.data[2].chips.join('; ') : '';
+    const notes5 = s.data[5] && s.data[5].text ? s.data[5].text.replace(/"/g, "'") : '';
+    return [s.name, s.email, s.event, s.date, dietary, cuisine, notes5].map(v => `"${v}"`).join(',');
+  });
+
+  const csv = [headers.join(','), ...rows].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'HH_Submissions.csv'; a.click();
+  URL.revokeObjectURL(url);
+  toast('CSV downloaded', 'magenta');
+}
+
+// ══════════════════════════════════════════════════════════════
+// DESIGN TAB
+// ══════════════════════════════════════════════════════════════
+
+function renderDesignTab() {
+  renderThemeGrid();
+  renderColorControls();
+  renderFontControls();
+  renderShapeControls();
+  renderSiteTextControls();
+  renderImageControls();
+  updateDesignPreview();
+  // Ensure that the design preview reflects the current site text
+  applySiteText();
+  // Apply any uploaded images to preview
+  applyCustomImages();
+}
+
+function renderThemeGrid() {
+  const grid = document.getElementById('themeGrid');
+  grid.innerHTML = THEMES.map((t, i) => {
+    const isActive = t.accent === currentDesign.accent && t.background === currentDesign.background;
+    return `<div class="theme-swatch ${isActive ? 'active' : ''}" onclick="applyTheme(${i})">
+      <div class="theme-swatch-top" style="background:${t.background};color:${t.accent};">${t.name[0]}H</div>
+      <div class="theme-swatch-bottom" style="background:${t.accent};"></div>
+      <div class="theme-swatch-name">${t.name}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderColorControls() {
+  const container = document.getElementById('colorControls');
+  container.innerHTML = COLOR_CONTROLS.map(c => `
+    <div class="color-row">
+      <div>
+        <div class="color-row-label">${c.label}</div>
+        <div class="color-row-sub">${c.sub}</div>
+      </div>
+      <div class="color-row-right">
+        <div class="color-hex" id="hex-${c.key}">${currentDesign[c.key].toUpperCase()}</div>
+        <div class="color-preview" id="swatch-${c.key}"
+          style="background:${currentDesign[c.key]}"
+          onclick="openColorPicker('${c.key}')"></div>
+        <input type="color" id="picker-${c.key}" value="${currentDesign[c.key]}"
+          oninput="onColorChange('${c.key}', this.value)">
+      </div>
+    </div>
+  `).join('');
+}
+
+function openColorPicker(key) {
+  const picker = document.getElementById(`picker-${key}`);
+  picker.style.position = 'fixed';
+  picker.style.opacity = '0';
+  picker.style.pointerEvents = 'auto';
+  picker.style.width = '40px';
+  picker.style.height = '40px';
+  const swatch = document.getElementById(`swatch-${key}`);
+  const rect = swatch.getBoundingClientRect();
+  picker.style.left = rect.left + 'px';
+  picker.style.top = rect.top + 'px';
+  picker.click();
+  setTimeout(() => {
+    picker.style.width = '0';
+    picker.style.height = '0';
+    picker.style.pointerEvents = 'none';
+  }, 100);
+}
+
+function onColorChange(key, value) {
+  currentDesign[key] = value;
+  const swatch = document.getElementById(`swatch-${key}`);
+  const hex = document.getElementById(`hex-${key}`);
+  if (swatch) swatch.style.background = value;
+  if (hex) hex.textContent = value.toUpperCase();
+  // Deselect themes
+  document.querySelectorAll('.theme-swatch').forEach(s => s.classList.remove('active'));
+  updateDesignPreview();
+}
+
+function renderFontControls() {
+  const container = document.getElementById('fontControls');
+  container.innerHTML = FONTS.map(f => `
+    <div class="font-option ${currentDesign.font === f.name ? 'active' : ''}"
+      onclick="selectFont('${f.name}')" style="font-family:'${f.name}',sans-serif;">
+      <div class="font-option-name" style="font-family:'${f.name}',serif;">${f.label}</div>
+      <div class="font-option-meta">${f.meta}</div>
+    </div>
+  `).join('');
+
+  // Load fonts
+  FONTS.forEach(f => {
+    if (f.name !== 'Figtree') {
+      const id = 'gfont-' + f.name.replace(/\s/g, '-');
+      if (!document.getElementById(id)) {
+        const link = document.createElement('link');
+        link.id = id;
+        link.rel = 'stylesheet';
+        link.href = `https://fonts.googleapis.com/css2?family=${f.name.replace(/\s/g, '+')}:wght@300;400;600;700;900&display=swap`;
+        document.head.appendChild(link);
+      }
+    }
+  });
+}
+
+function selectFont(name) {
+  currentDesign.font = name;
+  document.querySelectorAll('.font-option').forEach(el => el.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  updateDesignPreview();
+}
+
+function renderShapeControls() {
+  const container = document.getElementById('shapeControls');
+  container.innerHTML = `
+    <div class="slider-row">
+      <div class="slider-header">
+        <div class="slider-label">Border Radius</div>
+        <div class="slider-val" id="radius-val">${currentDesign.radius}px</div>
+      </div>
+      <input type="range" min="0" max="24" value="${currentDesign.radius}"
+        oninput="updateRadius(this.value)">
+      <div style="display:flex;justify-content:space-between;margin-top:4px;">
+        <span style="font-size:10px;color:var(--muted);">Sharp</span>
+        <span style="font-size:10px;color:var(--muted);">Rounded</span>
+      </div>
+    </div>
+    <div class="slider-row">
+      <div class="slider-header">
+        <div class="slider-label">Section Spacing</div>
+        <div class="slider-val" id="spacing-val">${currentDesign.spacing}px</div>
+      </div>
+      <input type="range" min="8" max="48" step="4" value="${currentDesign.spacing}"
+        oninput="updateSpacing(this.value)">
+      <div style="display:flex;justify-content:space-between;margin-top:4px;">
+        <span style="font-size:10px;color:var(--muted);">Tight</span>
+        <span style="font-size:10px;color:var(--muted);">Airy</span>
+      </div>
+    </div>
+  `;
+}
+
+function updateRadius(val) {
+  currentDesign.radius = parseInt(val);
+  document.getElementById('radius-val').textContent = val + 'px';
+  updateDesignPreview();
+}
+
+function updateSpacing(val) {
+  currentDesign.spacing = parseInt(val);
+  document.getElementById('spacing-val').textContent = val + 'px';
+  updateDesignPreview();
+}
+
+function applyTheme(idx) {
+  const t = THEMES[idx];
+  currentDesign = { ...currentDesign, ...t };
+  renderColorControls();
+  renderFontControls();
+  renderShapeControls();
+  renderThemeGrid();
+  updateDesignPreview();
+}
+
+function updateDesignPreview() {
+  const { accent, background, pageBackground, font, radius } = currentDesign;
+
+  // Update preview elements
+  const header = document.getElementById('previewHeader');
+  const hero = document.getElementById('previewHero');
+  const body = document.getElementById('previewBody');
+  const emblem = document.getElementById('previewEmblem');
+  const h1span = document.getElementById('previewH1Span');
+  const chipOn = document.getElementById('previewChipOn');
+  const btn = document.getElementById('previewBtn');
+
+  if (header) header.style.background = background;
+  if (hero) hero.style.background = background;
+  if (body) body.style.background = pageBackground;
+  if (emblem) emblem.style.color = accent;
+  if (h1span) h1span.style.color = accent;
+  if (chipOn) { chipOn.style.borderColor = accent; chipOn.style.background = accent; }
+  if (btn) { btn.style.background = accent; btn.style.borderRadius = radius + 'px'; }
+
+  // Apply font to preview
+  const previewArea = document.querySelector('.design-preview-body');
+  if (previewArea) previewArea.style.fontFamily = `'${font}', sans-serif`;
+}
+
+function saveDesign() {
+  const { accent, background, pageBackground, font, radius, spacing } = currentDesign;
+
+  // Apply to CSS custom properties (affects the whole guest form live)
+  const root = document.documentElement;
+  root.style.setProperty('--magenta', accent);
+  root.style.setProperty('--magenta-light', lightenColor(accent, 20));
+  root.style.setProperty('--magenta-pale', hexToRgba(accent, 0.08));
+  root.style.setProperty('--magenta-border', hexToRgba(accent, 0.2));
+  root.style.setProperty('--black', background);
+  root.style.setProperty('--near-black', lightenColor(background, 5));
+  root.style.setProperty('--dark', lightenColor(background, 10));
+  root.style.setProperty('--radius', radius + 'px');
+  root.style.setProperty('--radius-lg', (radius * 2) + 'px');
+
+  // Apply font to guest form
+  document.getElementById('screen-guest').style.fontFamily = `'${font}', sans-serif`;
+
+  // Persist design to localStorage
+  saveData();
+  toast('Design applied to guest form', 'magenta');
+}
+
+function resetDesign() {
+  currentDesign = { ...DEFAULT_DESIGN };
+  // Reset CSS variables
+  const root = document.documentElement;
+  root.style.setProperty('--magenta', '#e6007e');
+  root.style.setProperty('--magenta-light', '#ff1a93');
+  root.style.setProperty('--magenta-pale', 'rgba(230,0,126,0.08)');
+  root.style.setProperty('--magenta-border', 'rgba(230,0,126,0.2)');
+  root.style.setProperty('--black', '#0d0d0d');
+  root.style.setProperty('--near-black', '#111111');
+  root.style.setProperty('--dark', '#1a1a1a');
+  root.style.setProperty('--radius', '4px');
+  root.style.setProperty('--radius-lg', '8px');
+  document.getElementById('screen-guest').style.fontFamily = '';
+
+  renderColorControls();
+  renderFontControls();
+  renderShapeControls();
+  renderThemeGrid();
+  updateDesignPreview();
+  saveData();
+  toast('Design reset to original');
+}
+
+// ─── Persisted data handling ───
+// Load saved questions, submissions, design and text from localStorage.
+function loadData() {
+  try {
+    const qStr = localStorage.getItem('hh_questions');
+    const sStr = localStorage.getItem('hh_submissions');
+    const dStr = localStorage.getItem('hh_design');
+    const tStr = localStorage.getItem('hh_siteText');
+    const logoStr = localStorage.getItem('hh_logo');
+    const heroStr = localStorage.getItem('hh_heroBg');
+    const qNext = localStorage.getItem('hh_nextQuestionId');
+    const sNext = localStorage.getItem('hh_nextSubmissionId');
+
+    if (qStr) {
+      const savedQ = JSON.parse(qStr);
+      if (Array.isArray(savedQ) && savedQ.length) {
+        questions = savedQ;
+      }
+    }
+    if (sStr) {
+      const savedS = JSON.parse(sStr);
+      if (Array.isArray(savedS)) {
+        submissions = savedS;
+      }
+    }
+    if (dStr) {
+      const savedD = JSON.parse(dStr);
+      if (savedD && typeof savedD === 'object') {
+        currentDesign = { ...currentDesign, ...savedD };
+      }
+    }
+    if (tStr) {
+      const savedT = JSON.parse(tStr);
+      if (savedT && typeof savedT === 'object') {
+        siteText = { ...siteText, ...savedT };
+      }
+    }
+
+    // Load persisted images
+    if (logoStr) {
+      customImages.logo = logoStr;
+    }
+    if (heroStr) {
+      customImages.heroBg = heroStr;
+    }
+    if (qNext) {
+      const n = parseInt(qNext);
+      if (!isNaN(n)) nextQuestionId = n;
+    }
+    if (sNext) {
+      const n = parseInt(sNext);
+      if (!isNaN(n)) nextSubmissionId = n;
+    }
+
+    // Ensure the name question is present even if loading saved questions.
+    // If a question with id 11 does not exist, prepend it and bump nextQuestionId if needed.
+    const hasNameQ = questions.some(q => q.id === 11);
+    if (!hasNameQ) {
+      questions.unshift({
+        id: 11,
+        section: 'About You',
+        active: true,
+        text: 'What is your name?',
+        type: 'text',
+        placeholder: 'e.g. Sophie Hartley',
+        extra: null
+      });
+      // Move the id numbers of subsequent questions if necessary; however, ids can remain unique.
+      if (nextQuestionId <= 11) nextQuestionId = 12;
+    }
+  } catch (e) {
+    console.warn('Error loading saved data', e);
+  }
+}
+
+// Save questions, submissions, design and text to localStorage.
+function saveData() {
+  try {
+    localStorage.setItem('hh_questions', JSON.stringify(questions));
+    localStorage.setItem('hh_submissions', JSON.stringify(submissions));
+    localStorage.setItem('hh_design', JSON.stringify({
+      accent: currentDesign.accent,
+      background: currentDesign.background,
+      pageBackground: currentDesign.pageBackground,
+      font: currentDesign.font,
+      radius: currentDesign.radius,
+      spacing: currentDesign.spacing
+    }));
+    localStorage.setItem('hh_siteText', JSON.stringify(siteText));
+    localStorage.setItem('hh_nextQuestionId', String(nextQuestionId));
+    localStorage.setItem('hh_nextSubmissionId', String(nextSubmissionId));
+
+    // Persist custom images
+    try {
+      localStorage.setItem('hh_logo', customImages.logo || '');
+      localStorage.setItem('hh_heroBg', customImages.heroBg || '');
+    } catch (e) {
+      // ignore storage errors
+    }
+  } catch (e) {
+    console.warn('Error saving data', e);
+  }
+}
+
+// Apply saved/current design values to CSS custom properties.
+function applyCurrentDesign() {
+  const { accent, background, pageBackground, font, radius } = currentDesign;
+  const root = document.documentElement;
+  root.style.setProperty('--magenta', accent);
+  root.style.setProperty('--magenta-light', lightenColor(accent, 20));
+  root.style.setProperty('--magenta-pale', hexToRgba(accent, 0.08));
+  root.style.setProperty('--magenta-border', hexToRgba(accent, 0.2));
+  root.style.setProperty('--black', background);
+  root.style.setProperty('--near-black', lightenColor(background, 5));
+  root.style.setProperty('--dark', lightenColor(background, 10));
+  root.style.setProperty('--radius', radius + 'px');
+  root.style.setProperty('--radius-lg', (radius * 2) + 'px');
+  document.getElementById('screen-guest').style.fontFamily = `'${font}', sans-serif`;
+}
+
+// Apply current site text to hero, button and success areas.
+function applySiteText() {
+  const heroLabelEl = document.querySelector('.guest-hero .hero-label');
+  const heroTitleEl = document.querySelector('.guest-hero h1');
+  const heroSubEl = document.querySelector('.guest-hero p');
+  if (heroLabelEl) heroLabelEl.textContent = siteText.heroLabel;
+  if (heroTitleEl) heroTitleEl.innerHTML = siteText.heroTitle;
+  if (heroSubEl) heroSubEl.textContent = siteText.heroSubtext;
+  // Submit button text (after renderGuestForm)
+  const submitBtn = document.querySelector('.submit-zone .btn-primary');
+  if (submitBtn) {
+    submitBtn.innerHTML = `${siteText.submitButton} <span class="btn-arrow">→</span>`;
+  }
+  const successTitleEl = document.querySelector('.success-wrap h2');
+  const successSubEl = document.querySelector('.success-wrap p');
+  if (successTitleEl) successTitleEl.textContent = siteText.successTitle;
+  if (successSubEl) successSubEl.textContent = siteText.successSubtext;
+
+  // Update design preview text elements if present
+  // The design preview has its own hero heading and body that should reflect the custom site text.
+  const previewH1El = document.getElementById('previewH1');
+  if (previewH1El) {
+    // Use innerHTML to preserve any <br> or <span> tags in heroTitle
+    previewH1El.innerHTML = siteText.heroTitle;
+  }
+  const previewSubEl = document.querySelector('.preview-hero-p');
+  if (previewSubEl) {
+    previewSubEl.textContent = siteText.heroSubtext;
+  }
+  const previewBtnEl = document.getElementById('previewBtn');
+  if (previewBtnEl) {
+    // Mirror the submit button text and arrow in the preview
+    previewBtnEl.innerHTML = `${siteText.submitButton} <span>→</span>`;
+  }
+}
+
+// Render controls for editing site copy in the design tab.
+function renderSiteTextControls() {
+  const c = document.getElementById('siteTextControls');
+  if (!c) return;
+  c.innerHTML = `
+    <div class="field-group">
+      <label class="field-label">Hero Label</label>
+      <input class="field-input" id="txt-hero-label" type="text" value="${siteText.heroLabel.replace(/"/g, '&quot;')}">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Hero Heading (use &lt;br&gt; for line breaks)</label>
+      <input class="field-input" id="txt-hero-title" type="text" value="${siteText.heroTitle.replace(/"/g, '&quot;')}">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Hero Subtext</label>
+      <textarea class="field-input field-textarea" id="txt-hero-sub" rows="2">${siteText.heroSubtext}</textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Submit Button</label>
+      <input class="field-input" id="txt-submit" type="text" value="${siteText.submitButton.replace(/"/g, '&quot;')}">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Success Title</label>
+      <input class="field-input" id="txt-success-title" type="text" value="${siteText.successTitle.replace(/"/g, '&quot;')}">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Success Message</label>
+      <textarea class="field-input field-textarea" id="txt-success-sub" rows="3">${siteText.successSubtext}</textarea>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px;">
+      <button class="btn-sm btn-sm-magenta" onclick="saveSiteText()">Save Text</button>
+      <button class="btn-sm" onclick="resetSiteText()" style="border-color:rgba(0,0,0,0.2);color:var(--mid);">Reset to Default</button>
+    </div>
+  `;
+}
+
+// Save text settings and apply to the page.
+function saveSiteText() {
+  siteText.heroLabel = document.getElementById('txt-hero-label').value.trim() || siteText.heroLabel;
+  siteText.heroTitle = document.getElementById('txt-hero-title').value.trim() || siteText.heroTitle;
+  siteText.heroSubtext = document.getElementById('txt-hero-sub').value.trim() || siteText.heroSubtext;
+  siteText.submitButton = document.getElementById('txt-submit').value.trim() || siteText.submitButton;
+  siteText.successTitle = document.getElementById('txt-success-title').value.trim() || siteText.successTitle;
+  siteText.successSubtext = document.getElementById('txt-success-sub').value.trim() || siteText.successSubtext;
+  saveData();
+  applySiteText();
+  renderSiteTextControls();
+  toast('Text updated', 'magenta');
+}
+
+// Reset site text to defaults.
+function resetSiteText() {
+  siteText = { ...DEFAULT_TEXT };
+  saveData();
+  applySiteText();
+  renderSiteTextControls();
+  toast('Text reset to default');
+}
+
+// Clear all stored submissions and optionally questions.
+function clearData() {
+  const ok = confirm('Are you sure you want to clear all submissions? This cannot be undone.');
+  if (!ok) return;
+  submissions = [];
+  nextSubmissionId = 1;
+  saveData();
+  renderSubmissionsTable();
+  renderStats();
+  toast('All submissions cleared', 'magenta');
+}
+
+// ─── Colour utilities ───
+function hexToRgba(hex, alpha) {
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
+function lightenColor(hex, percent) {
+  const r = Math.min(255, parseInt(hex.slice(1, 3), 16) + Math.round(255 * percent / 100));
+  const g = Math.min(255, parseInt(hex.slice(3, 5), 16) + Math.round(255 * percent / 100));
+  const b = Math.min(255, parseInt(hex.slice(5, 7), 16) + Math.round(255 * percent / 100));
+  return `#${r.toString(16).padStart(2,'0')}${g.toString(16).padStart(2,'0')}${b.toString(16).padStart(2,'0')}`;
+}
+
+// ══════════════════════════════════════════════════════════════
+// UTILITIES
+// ══════════════════════════════════════════════════════════════
+
+function toast(msg, type = '') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (type === 'magenta' ? ' toast-magenta' : '');
+  setTimeout(() => { t.className = 'toast'; }, 2800);
+}
+
+// ─── Image upload & preview controls ───
+// Render controls in the design tab for uploading or removing a logo and hero background image.
+function renderImageControls() {
+  const container = document.getElementById('imageControls');
+  if (!container) return;
+  // Build preview sections if images are set
+  const logoPreview = customImages.logo ? `<div style="margin-top:6px;"><img src="${customImages.logo}" alt="Logo Preview" style="max-height:50px;object-fit:contain;"></div>` : '';
+  const bgPreview = customImages.heroBg ? `<div style="margin-top:6px;"><img src="${customImages.heroBg}" alt="Background Preview" style="width:100%;max-height:80px;object-fit:cover;"></div>` : '';
+  container.innerHTML = `
+    <div class="field-group">
+      <label class="field-label">Logo (PNG/SVG recommended)</label>
+      <input class="field-input" type="file" accept="image/*" onchange="onLogoUpload(this.files)">
+      ${logoPreview}
+      <button class="btn-sm" onclick="clearLogo()" style="margin-top:8px;">Remove Logo</button>
+    </div>
+    <div class="field-group" style="margin-top:16px;">
+      <label class="field-label">Hero Background Image</label>
+      <input class="field-input" type="file" accept="image/*" onchange="onHeroBgUpload(this.files)">
+      ${bgPreview}
+      <button class="btn-sm" onclick="clearHeroBg()" style="margin-top:8px;">Remove Background</button>
+    </div>
+  `;
+}
+
+// Handle logo file upload: read file as Data URI, persist and update preview
+function onLogoUpload(files) {
+  const file = files && files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    customImages.logo = e.target.result;
+    saveData();
+    applyCustomImages();
+    renderImageControls();
+    updateDesignPreview();
+  };
+  reader.readAsDataURL(file);
+}
+
+// Handle hero background file upload
+function onHeroBgUpload(files) {
+  const file = files && files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    customImages.heroBg = e.target.result;
+    saveData();
+    applyCustomImages();
+    renderImageControls();
+    updateDesignPreview();
+  };
+  reader.readAsDataURL(file);
+}
+
+// Remove the uploaded logo
+function clearLogo() {
+  customImages.logo = '';
+  saveData();
+  applyCustomImages();
+  renderImageControls();
+  updateDesignPreview();
+}
+
+// Remove the uploaded hero background
+function clearHeroBg() {
+  customImages.heroBg = '';
+  saveData();
+  applyCustomImages();
+  renderImageControls();
+  updateDesignPreview();
+}
+
+// Apply the custom logo and hero background to the guest form and design preview
+function applyCustomImages() {
+  // Update guest header logo
+  const logoContainer = document.querySelector('.guest-header .hh-logo');
+  if (logoContainer) {
+    const emblem = logoContainer.querySelector('.hh-emblem');
+    const wordmark = logoContainer.querySelector('.hh-wordmark');
+    let img = logoContainer.querySelector('img.custom-logo');
+    if (customImages.logo) {
+      if (!img) {
+        img = document.createElement('img');
+        img.className = 'custom-logo';
+        img.style.height = '24px';
+        img.style.objectFit = 'contain';
+        logoContainer.insertBefore(img, logoContainer.firstChild);
+      }
+      img.src = customImages.logo;
+      if (emblem) emblem.style.display = 'none';
+      if (wordmark) wordmark.style.display = 'none';
+    } else {
+      if (img) img.remove();
+      if (emblem) emblem.style.display = '';
+      if (wordmark) wordmark.style.display = '';
+    }
+  }
+  // Update design preview header logo
+  const previewHeader = document.getElementById('previewHeader');
+  if (previewHeader) {
+    const emblem = document.getElementById('previewEmblem');
+    const wordmark = previewHeader.querySelector('.preview-wordmark');
+    let pImg = previewHeader.querySelector('img.preview-custom-logo');
+    if (customImages.logo) {
+      if (!pImg) {
+        pImg = document.createElement('img');
+        pImg.className = 'preview-custom-logo';
+        pImg.style.height = '20px';
+        pImg.style.objectFit = 'contain';
+        // insert before emblem's parent group so layout remains
+        const firstGroup = previewHeader.firstElementChild;
+        if (firstGroup) {
+          firstGroup.insertBefore(pImg, firstGroup.firstChild);
+        } else {
+          previewHeader.insertBefore(pImg, previewHeader.firstChild);
+        }
+      }
+      pImg.src = customImages.logo;
+      if (emblem) emblem.style.display = 'none';
+      if (wordmark) wordmark.style.display = 'none';
+    } else {
+      if (pImg) pImg.remove();
+      if (emblem) emblem.style.display = '';
+      if (wordmark) wordmark.style.display = '';
+    }
+  }
+  // Update guest and preview hero backgrounds
+  const guestHero = document.querySelector('.guest-hero');
+  const previewHero = document.getElementById('previewHero');
+  if (customImages.heroBg) {
+    const url = `url(${customImages.heroBg})`;
+    if (guestHero) {
+      guestHero.style.backgroundImage = url;
+      guestHero.style.backgroundSize = 'cover';
+      guestHero.style.backgroundPosition = 'center';
+      guestHero.style.backgroundRepeat = 'no-repeat';
+    }
+    if (previewHero) {
+      previewHero.style.backgroundImage = url;
+      previewHero.style.backgroundSize = 'cover';
+      previewHero.style.backgroundPosition = 'center';
+      previewHero.style.backgroundRepeat = 'no-repeat';
+    }
+  } else {
+    if (guestHero) {
+      guestHero.style.backgroundImage = '';
+    }
+    if (previewHero) {
+      previewHero.style.backgroundImage = '';
+    }
+  }
+}
+
+// ─── AI Chef recommendation logic ───
+// Define a set of candidate dishes with flavour profiles and dietary tags.  Each dish
+// includes taste intensity on a 1–5 scale for richness, heat, umami, acidity and
+// sweetness.  Dietary arrays list categories the dish satisfies (e.g.
+// 'Vegetarian', 'Gluten-Free').  The `contains` array lists notable ingredients
+// used in the dish for matching against loved/avoid lists.
+const AI_DISHES = [
+  // West African
+  { name: 'Jollof Rice with Plantain', cuisine: 'West African', rich: 3, heat: 3, umami: 3, acidity: 2, sweet: 2, dietary: ['Gluten-Free','Dairy-Free','Halal'], contains: ['rice','plantain','tomato'] },
+  { name: 'Spicy Suya with Peanut Dip', cuisine: 'West African', rich: 4, heat: 4, umami: 4, acidity: 2, sweet: 1, dietary: ['Gluten-Free'], contains: ['beef','peanut','spice','nuts'] },
+  { name: 'Egusi Soup with Fufu', cuisine: 'West African', rich: 4, heat: 3, umami: 4, acidity: 2, sweet: 1, dietary: ['Gluten-Free','Dairy-Free'], contains: ['egusi','greens','fufu','fish'] },
+  // Latin American
+  { name: 'Beef Barbacoa Tacos', cuisine: 'Latin American', rich: 3, heat: 3, umami: 4, acidity: 2, sweet: 1, dietary: [], contains: ['beef','corn','tortilla','spice'] },
+  { name: 'Peruvian Ceviche', cuisine: 'Latin American', rich: 2, heat: 2, umami: 3, acidity: 4, sweet: 1, dietary: ['Dairy-Free','Gluten-Free','Pescatarian'], contains: ['fish','lime','onion','shellfish'] },
+  { name: 'Chimichurri Steak', cuisine: 'Latin American', rich: 4, heat: 2, umami: 5, acidity: 3, sweet: 1, dietary: ['Gluten-Free','Dairy-Free'], contains: ['beef','herb','garlic'] },
+  // Modern British
+  { name: 'Herb‑Roasted Lamb with Root Vegetables', cuisine: 'Modern British', rich: 4, heat: 1, umami: 4, acidity: 2, sweet: 2, dietary: [], contains: ['lamb','root vegetables','herb'] },
+  { name: 'Truffle Mac & Cheese', cuisine: 'Modern British', rich: 5, heat: 1, umami: 4, acidity: 2, sweet: 1, dietary: ['Vegetarian'], contains: ['pasta','cheese','truffle','dairy','gluten'] },
+  { name: 'Ale‑Battered Fish with Triple‑Cooked Chips', cuisine: 'Modern British', rich: 4, heat: 1, umami: 4, acidity: 2, sweet: 1, dietary: ['Pescatarian'], contains: ['fish','potato','gluten','beer','shellfish'] },
+  // French
+  { name: 'Coq au Vin', cuisine: 'French', rich: 4, heat: 1, umami: 4, acidity: 2, sweet: 1, dietary: [], contains: ['chicken','wine','mushroom'] },
+  { name: 'Bouillabaisse', cuisine: 'French', rich: 3, heat: 2, umami: 5, acidity: 3, sweet: 1, dietary: ['Pescatarian','Dairy-Free'], contains: ['fish','shellfish','saffron'] },
+  { name: 'Duck Confit with Orange Glaze', cuisine: 'French', rich: 5, heat: 1, umami: 4, acidity: 2, sweet: 2, dietary: [], contains: ['duck','orange'] },
+  // Mediterranean
+  { name: 'Lemon Herb Grilled Chicken with Quinoa Tabouleh', cuisine: 'Mediterranean', rich: 3, heat: 1, umami: 3, acidity: 3, sweet: 1, dietary: ['Gluten-Free','Halal'], contains: ['chicken','quinoa','lemon','herb'] },
+  { name: 'Baked Sea Bass with Olives and Tomatoes', cuisine: 'Mediterranean', rich: 3, heat: 1, umami: 4, acidity: 3, sweet: 1, dietary: ['Gluten-Free','Pescatarian','Dairy-Free'], contains: ['bass','olive','tomato','shellfish'] },
+  { name: 'Charred Halloumi with Roasted Vegetables', cuisine: 'Mediterranean', rich: 3, heat: 1, umami: 3, acidity: 2, sweet: 2, dietary: ['Vegetarian','Halal'], contains: ['halloumi','vegetable','dairy'] },
+  // South Asian
+  { name: 'Butter Chicken with Garlic Naan', cuisine: 'South Asian', rich: 5, heat: 2, umami: 4, acidity: 2, sweet: 1, dietary: [], contains: ['chicken','butter','cream','garlic','gluten'] },
+  { name: 'Paneer Tikka Masala', cuisine: 'South Asian', rich: 4, heat: 2, umami: 3, acidity: 2, sweet: 1, dietary: ['Vegetarian'], contains: ['paneer','cream','spice','nuts'] },
+  { name: 'Lamb Rogan Josh', cuisine: 'South Asian', rich: 4, heat: 3, umami: 4, acidity: 2, sweet: 1, dietary: [], contains: ['lamb','spice','tomato'] },
+  // Japanese
+  { name: 'Miso Ramen', cuisine: 'Japanese', rich: 3, heat: 2, umami: 5, acidity: 2, sweet: 1, dietary: [], contains: ['pork','miso','egg'] },
+  { name: 'Salmon Teriyaki', cuisine: 'Japanese', rich: 3, heat: 1, umami: 4, acidity: 2, sweet: 3, dietary: ['Pescatarian'], contains: ['salmon','soy','sugar','fish'] },
+  { name: 'Vegetable Tempura Udon', cuisine: 'Japanese', rich: 3, heat: 1, umami: 3, acidity: 1, sweet: 2, dietary: ['Vegetarian'], contains: ['vegetable','udon','egg','gluten'] },
+  // Italian
+  { name: 'Wild Mushroom Risotto', cuisine: 'Italian', rich: 4, heat: 1, umami: 4, acidity: 2, sweet: 1, dietary: ['Vegetarian','Gluten-Free'], contains: ['mushroom','rice','cheese','dairy'] },
+  { name: 'Fresh Spinach Gnocchi', cuisine: 'Italian', rich: 4, heat: 1, umami: 3, acidity: 2, sweet: 2, dietary: ['Vegetarian'], contains: ['spinach','gnocchi','cheese','gluten'] },
+  { name: 'Slow‑Cooked Osso Buco', cuisine: 'Italian', rich: 5, heat: 1, umami: 5, acidity: 2, sweet: 1, dietary: [], contains: ['veal','wine','herb'] }
+];
+
+// Display a cooking animation and produce a dish recommendation based on the
+// complete guest profile.  The algorithm considers chosen cuisines, flavour
+// scales, dietary restrictions, star ingredients and ranking of comfort foods
+// to compute a best match.  If no suitable candidate remains, a random dish
+// from the preferred cuisines is selected.
+function showAIChef(submission) {
+  const section = document.getElementById('aiChefSection');
+  const spinner = document.getElementById('chefSpinner');
+  const msg = document.getElementById('aiChefMsg');
+  const rec = document.getElementById('aiChefRec');
+  const dishSpan = document.getElementById('aiDishName');
+  if (!section) return;
+  // Determine guest name for personalised messaging.  Prefer the answer to the name question (id 11),
+  // falling back to the contact details name if present.
+  let guestName = '';
+  try {
+    if (submission.data && submission.data[11] && submission.data[11].text) {
+      guestName = submission.data[11].text.trim();
+    }
+  } catch (e) {}
+  if (!guestName && submission.data && submission.data[6] && submission.data[6].name) {
+    guestName = submission.data[6].name.trim();
+  }
+  // Extract cuisine preferences from question 2
+  const cuisines = (submission.data && submission.data[2] && submission.data[2].chips) ? submission.data[2].chips.slice() : [];
+  // Extract flavour preferences (question 3 scales).  Fall back to medium (3) if not provided.
+  const scales = { rich: 3, heat: 3, umami: 3, acidity: 3, sweet: 3 };
+  if (submission.data && submission.data[3] && submission.data[3].scales) {
+    const sc = submission.data[3].scales;
+    if (sc.rich) scales.rich = sc.rich;
+    if (sc.heat) scales.heat = sc.heat;
+    if (sc.umami) scales.umami = sc.umami;
+    if (sc.acidity) scales.acidity = sc.acidity;
+    if (sc.sweet) scales.sweet = sc.sweet;
+  }
+  // Extract dietary restrictions from question 1 chips.  'No Restrictions' is ignored.
+  const restrictions = (submission.data && submission.data[1] && submission.data[1].chips) ? submission.data[1].chips.filter(x => x !== 'No Restrictions') : [];
+  // Extract loved and disliked ingredients (question 4 two-text)
+  const loveList = [];
+  const avoidList = [];
+  if (submission.data && submission.data[4]) {
+    const partsA = (submission.data[4].a || '').split(/[,;]/).map(s => s.trim().toLowerCase()).filter(Boolean);
+    const partsB = (submission.data[4].b || '').split(/[,;]/).map(s => s.trim().toLowerCase()).filter(Boolean);
+    loveList.push(...partsA);
+    avoidList.push(...partsB);
+  }
+  // Extract ranking preferences (question 7) if provided
+  let rankList = [];
+  if (submission.data && submission.data[7] && submission.data[7].rank) {
+    rankList = submission.data[7].rank;
+  }
+
+  // Extract a meal memory (question 5) and break into keywords.  This will be used to subtly influence the
+  // recommendation and provide more personalised reasoning.  Only simple word matches are considered.
+  let memoryWords = [];
+  if (submission.data && submission.data[5] && submission.data[5].text) {
+    const mem = submission.data[5].text.toLowerCase();
+    memoryWords = mem.split(/[^a-zA-Z]+/).filter(Boolean);
+  }
+
+  // Synonyms mapping for memory words to capture broader concepts.  This helps match common food terms
+  // appearing in memories (e.g. "mac and cheese" → "cheese", "ramen" → "noodles").
+  const MEMORY_SYNONYMS = {
+    truffle: ['truffle'],
+    cheese: ['cheese','cheesy'],
+    ramen: ['ramen','noodle','noodles'],
+    sushi: ['sushi'],
+    steak: ['steak','beef'],
+    lamb: ['lamb'],
+    chicken: ['chicken'],
+    fish: ['fish','sea','seafood','bass','ceviche'],
+    rice: ['rice','risotto','jollof'],
+    pasta: ['pasta','mac','gnocchi'],
+    curry: ['curry','masala','rogan'],
+    spicy: ['spicy','spice','heat','pepper'],
+    sweet: ['sweet','dessert','fondant'],
+    mushroom: ['mushroom','mushrooms'],
+    halloumi: ['halloumi'],
+    potato: ['potato','chips','fries']
+  };
+  // Start with all dishes
+  let candidates = AI_DISHES.slice();
+  // Filter by selected cuisines (if any)
+  if (cuisines.length) {
+    candidates = candidates.filter(d => cuisines.includes(d.cuisine));
+  }
+  // Filter out dishes that do not satisfy dietary restrictions
+  if (restrictions.length) {
+    candidates = candidates.filter(dish => {
+      return restrictions.every(r => {
+        // For allergies, exclude if the dish contains the allergen
+        const low = r.toLowerCase();
+        if (low.includes('nut')) {
+          return !dish.contains.some(i => i.toLowerCase().includes('nut') || i.toLowerCase().includes('peanut'));
+        }
+        if (low.includes('shellfish')) {
+          return !dish.contains.some(i => i.toLowerCase().includes('shellfish') || i.toLowerCase().includes('shrimp') || i.toLowerCase().includes('crab'));
+        }
+        if (low.includes('egg')) {
+          return !dish.contains.some(i => i.toLowerCase().includes('egg'));
+        }
+        // Otherwise require the dish to be tagged with the dietary requirement
+        return dish.dietary.includes(r);
+      });
+    });
+  }
+  // Filter out dishes containing avoided ingredients
+  if (avoidList.length) {
+    candidates = candidates.filter(dish => {
+      return !avoidList.some(av => dish.contains.some(i => i.toLowerCase().includes(av)));
+    });
+  }
+  // If no candidates remain, fall back to all dishes within preferred cuisines or all
+  let fallback = [];
+  if (!candidates.length) {
+    fallback = AI_DISHES.filter(d => cuisines.length ? cuisines.includes(d.cuisine) : true);
+    candidates = fallback.length ? fallback : AI_DISHES.slice();
+  }
+  // Score each candidate based on closeness to taste preferences and other factors
+  let best = null;
+  let bestScore = -Infinity;
+  candidates.forEach(dish => {
+    let score = 0;
+    // Flavour alignment: higher score for smaller difference between dish and preference
+    ['rich','heat','umami','acidity','sweet'].forEach(dim => {
+      const diff = Math.abs(scales[dim] - dish[dim]);
+      // Invert the difference so closer matches are higher
+      score += (5 - diff);
+    });
+    // Ranking bonus: if dish appears in ranking list, give a bonus based on its position
+    if (rankList.length) {
+      const idx = rankList.findIndex(item => dish.name.toLowerCase().includes(item.toLowerCase()));
+      if (idx >= 0) {
+        // Higher positions yield larger bonuses
+        score += (rankList.length - idx) * 2;
+      }
+    }
+    // Loved ingredients bonus
+    if (loveList.length) {
+      loveList.forEach(lv => {
+        if (dish.contains.some(i => i.toLowerCase().includes(lv))) score += 3;
+      });
+    }
+    // Avoid ingredients penalty (should already be filtered)
+    avoidList.forEach(av => {
+      if (dish.contains.some(i => i.toLowerCase().includes(av))) score -= 5;
+    });
+    // Memory match bonus: if the dish name or ingredients intersect with words from the memory, add weight
+    if (memoryWords.length) {
+      memoryWords.forEach(word => {
+        const lower = word.toLowerCase();
+        // direct match
+        let match = false;
+        if (dish.name.toLowerCase().includes(lower) || dish.contains.some(i => i.toLowerCase().includes(lower))) {
+          match = true;
+        } else {
+          // check synonyms
+          if (MEMORY_SYNONYMS[lower]) {
+            const syns = MEMORY_SYNONYMS[lower];
+            syns.forEach(s => {
+              if (dish.name.toLowerCase().includes(s) || dish.contains.some(i => i.toLowerCase().includes(s))) {
+                match = true;
+              }
+            });
+          }
+        }
+        if (match) score += 3;
+      });
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      best = dish;
+    }
+  });
+  const recommended = best ? best.name : "Chef's Surprise";
+  // Compose a human‑readable explanation for the choice.  We generate reasons from the data used above.  This
+  // uses the selected cuisines, taste preferences, dietary requirements, loved/avoided ingredients and rankings.
+  let explanation = '';
+  if (best) {
+    const reasons = [];
+    // Cuisine match
+    if (cuisines.includes(best.cuisine)) {
+      reasons.push(`it matches your favourite cuisine (${best.cuisine})`);
+    }
+    // Dietary fit
+    if (restrictions.length) {
+      // Determine which restrictions are satisfied by the dish
+      const satisfied = [];
+      restrictions.forEach(r => {
+        const low = r.toLowerCase();
+        if (low.includes('nut') && !best.contains.some(i => i.toLowerCase().includes('nut') || i.toLowerCase().includes('peanut'))) satisfied.push(r);
+        else if (low.includes('shellfish') && !best.contains.some(i => i.toLowerCase().includes('shellfish') || i.toLowerCase().includes('shrimp') || i.toLowerCase().includes('crab'))) satisfied.push(r);
+        else if (low.includes('egg') && !best.contains.some(i => i.toLowerCase().includes('egg'))) satisfied.push(r);
+        else if (best.dietary && best.dietary.includes(r)) satisfied.push(r);
+      });
+      if (satisfied.length) reasons.push(`it meets your ${satisfied.join(' & ')} requirement${satisfied.length > 1 ? 's' : ''}`);
+    }
+    // Flavour alignment: note dimensions within 1 point of preference
+    const closeDims = [];
+    ['rich','heat','umami','acidity','sweet'].forEach(dim => {
+      const pref = scales[dim] || 3;
+      const diff = Math.abs(pref - best[dim]);
+      if (diff <= 1) closeDims.push(dim);
+    });
+    if (closeDims.length) {
+      const labels = { rich: 'richness', heat: 'heat', umami: 'umami', acidity: 'acidity', sweet: 'sweetness' };
+      const dimsText = closeDims.map(d => labels[d]).join(', ');
+      reasons.push(`its ${dimsText} aligns with your taste preferences`);
+    }
+    // Loved ingredients
+    const lovedMatches = [];
+    loveList.forEach(lv => {
+      if (best.contains.some(i => i.toLowerCase().includes(lv))) lovedMatches.push(lv);
+    });
+    if (lovedMatches.length) {
+      reasons.push(`it features ${lovedMatches.slice(0,2).join(' & ')}`);
+    }
+    // Memory reference: note if the dish relates to a word from the guest's food memory (including synonyms)
+    if (memoryWords.length) {
+      const memMatches = [];
+      memoryWords.forEach(word => {
+        const lower = word.toLowerCase();
+        let found = false;
+        // direct match to dish name or ingredients
+        if (best.name.toLowerCase().includes(lower) || best.contains.some(ci => ci.toLowerCase().includes(lower))) {
+          found = true;
+        } else if (MEMORY_SYNONYMS[lower]) {
+          // match synonyms
+          MEMORY_SYNONYMS[lower].forEach(syn => {
+            if (best.name.toLowerCase().includes(syn) || best.contains.some(ci => ci.toLowerCase().includes(syn))) {
+              found = true;
+            }
+          });
+        }
+        if (found) memMatches.push(lower);
+      });
+      if (memMatches.length) {
+        // remove duplicates and limit to two for clarity
+        const uniq = memMatches.filter((v,i,a) => a.indexOf(v) === i);
+        const highlight = uniq.slice(0,2).join(' & ');
+        reasons.push(`it echoes your memory of "${highlight}"`);
+      }
+    }
+    // Ranking influences
+    if (rankList && rankList.length) {
+      const match = rankList.find(item => best.name.toLowerCase().includes(item.toLowerCase()) || best.contains.some(ci => ci.toLowerCase().includes(item.toLowerCase())));
+      if (match) reasons.push(`it includes ${match}, which you ranked highly`);
+    }
+    if (reasons.length) {
+      explanation = 'Because ' + reasons.join('; ') + '.';
+    } else {
+      explanation = 'Because it best matches your overall preferences.';
+    }
+  }
+  // Expose explanation for later display
+  const reasonStr = explanation;
+  // Show the animation and message
+  section.style.display = 'block';
+  if (spinner) spinner.style.display = 'block';
+  if (msg) {
+    // Compose personalised waiting message.  Include name if provided.
+    const preface = guestName ? `${guestName}, ` : '';
+    msg.textContent = `${preface}whilst our team are busy crafting your menu, here's what our AI chef recommends you have for dinner based on your choices.`;
+    msg.style.display = 'block';
+  }
+  if (rec) rec.style.display = 'none';
+  // Reveal the recommendation after 4 seconds
+  setTimeout(() => {
+    if (spinner) spinner.style.display = 'none';
+    if (msg) msg.style.display = 'none';
+    if (rec) rec.style.display = 'block';
+    if (dishSpan) dishSpan.textContent = recommended;
+    const reasonEl = document.getElementById('aiChefReason');
+    if (reasonEl) reasonEl.textContent = reasonStr;
+  }, 4000);
+}
+
+// ── Login shortcut: click H&H logo on guest form to go to login ──
+document.querySelector('.guest-header .hh-logo').addEventListener('click', () => {
+  showLogin();
+});
+document.querySelector('.guest-header .hh-logo').style.cursor = 'pointer';
+
+// ── INIT ──
+// Load persisted data, apply design and text, and render all UI components.
+loadData();
+applyCurrentDesign();
+renderGuestForm();
+applySiteText();
+applyCustomImages();
+renderStats();
+renderSubmissionsTable();
+renderQuestionList();
+renderDesignTab();
+</script>
+</body>
+</html>
